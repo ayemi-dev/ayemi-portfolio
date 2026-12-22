@@ -1,5 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { es as vivaEs, en as vivaEn } from './viva/textos';
 
 /**
  * Diccionarios de la interfaz
@@ -2208,8 +2209,9 @@ const en = {
 
 i18n.use(initReactI18next).init({
   resources: {
-    es: { translation: es },
-    en: { translation: en },
+    /* `viva`: portada de la propuesta 3.0 (Identidad viva), en src/viva/. */
+    es: { translation: { ...es, viva: vivaEs } },
+    en: { translation: { ...en, viva: vivaEn } },
   },
   lng: 'es',
   /* El español es el idioma primario de la marca, así que también es el

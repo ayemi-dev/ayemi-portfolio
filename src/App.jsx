@@ -13,6 +13,7 @@ import { Enlaces } from './pages/Enlaces';
 import { AvisoCookies } from './components/AvisoCookies';
 import { useAncla } from './hooks/useAncla';
 import { useVistaDePagina } from './medicion/useVistaDePagina';
+import { useCaptura } from './viva/modos';
 import {
   RUTA_CASOS,
   RUTA_ENLACES,
@@ -71,7 +72,10 @@ const GALERIA_CASOS = `${RUTA_PROYECTOS}#casos`;
 function App() {
   const { t } = useTranslation();
   /* /enlaces es la bio de las redes: solo logotipo y botones. */
-  const conMarco = useLocation().pathname.replace(/\/$/, '') !== RUTA_ENLACES;
+  const enEnlaces = useLocation().pathname.replace(/\/$/, '') === RUTA_ENLACES;
+  /* Modo captura (propuesta 3.0, §6.4): la sección sola, sin marco ni avisos. */
+  const captura = useCaptura();
+  const conMarco = !enEnlaces && !captura;
 
   /* El enrutado en cliente no resuelve las anclas por sí solo. */
   useAncla();
@@ -113,7 +117,7 @@ function App() {
       </main>
 
       {conMarco && <Footer />}
-      <AvisoCookies />
+      {!captura && <AvisoCookies />}
     </div>
   );
 }

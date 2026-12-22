@@ -7,6 +7,7 @@ import { LanguageToggle } from './LanguageToggle';
 import { ThemeToggle } from './ThemeToggle';
 import { useSeccionActiva } from '../hooks/useSeccionActiva';
 import { NAVEGACION, SECCIONES, destinoDe } from '../config/secciones';
+import { conmutarPlanos, usePlanos } from '../viva/modos';
 
 /**
  * Cabecera
@@ -32,6 +33,8 @@ export const Navbar = () => {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const seccionActiva = useSeccionActiva(SECCIONES);
   const botonCerrar = useRef(null);
+  /* Propuesta 3.0, §5.8 · Modo planos: la página enseña sus costuras. */
+  const planos = usePlanos();
 
   /* Fuera de inicio no hay secciones que observar, así que ningún enlace se
      marca como actual: señalar «Servicios» desde la ficha de una pieza sería
@@ -117,6 +120,20 @@ export const Navbar = () => {
 
         {/* ── Controles ────────────────────────────────────────────────────── */}
         <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => conmutarPlanos()}
+            aria-pressed={planos}
+            aria-label={planos ? t('viva.planos.desactivar') : t('viva.planos.activar')}
+            title={t('viva.planos.conmutar')}
+            className={`ay-toque inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors duration-rapida ease-estandar ${
+              planos
+                ? 'border-acento bg-superficie text-acento'
+                : 'border-borde bg-superficie text-texto-suave hover:border-borde-fuerte hover:text-texto'
+            }`}
+          >
+            <span className="viva-planos-icono" aria-hidden="true" />
+          </button>
           <LanguageToggle />
           <ThemeToggle />
 

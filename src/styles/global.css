@@ -19,6 +19,7 @@
 @import './ayemi-fuentes.css';
 @import './ayemi-tokens.css';
 @import './ayemi-complementos.css';
+@import './ayemi-viva.css';
 
 /* ==========================================================================
    VARIANTES DE TEMA
@@ -132,6 +133,11 @@
   --color-acento-hover: var(--ay-acento-hover);
   --color-acento-activo: var(--ay-acento-activo);
   --color-sobre-acento: var(--ay-sobre-acento);
+
+  /* Propuesta 3.0 · Cobre, el color de la materia (§3.2). Nunca botón
+     primario, enlace ni foco: eso es del cian. */
+  --color-materia: var(--ay-materia);
+  --color-materia-suave: var(--ay-materia-suave);
 
   --color-exito: var(--ay-exito-texto);
   --color-info: var(--ay-info-texto);

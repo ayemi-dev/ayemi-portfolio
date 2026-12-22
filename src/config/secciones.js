@@ -79,22 +79,25 @@ export const RUTA_CASO_ITA = `${RUTA_CASOS}/ita-2026`;
  * entrada propia.
  */
 export const NAVEGACION = [
-  /* `rutas`: un caso de cliente vive en /casos/<slug> y también es un
-     proyecto, así que la entrada queda señalada ahí. */
-  { id: 'proyectos', tipo: 'ruta', destino: RUTA_PROYECTOS, rutas: [RUTA_CASOS] },
+  /* Propuesta 3.0 (rama identidad-viva): el orden sigue al circuito de la
+     portada. Qué construimos va primero porque es lo que busca quien acaba de
+     trazar su idea. */
   {
     id: 'queConstruimos',
     tipo: 'ancla',
     ancla: 'que-construimos',
-    secciones: ['que-construimos', 'capacidad', 'ofertas'],
+    secciones: ['que-construimos'],
     rutas: [RUTA_PCB],
   },
   {
     id: 'comoTrabajamos',
     tipo: 'ancla',
     ancla: 'como-trabajamos',
-    secciones: ['como-trabajamos', 'alternativas'],
+    secciones: ['como-trabajamos', 'sin-cajas-negras'],
   },
+  /* `rutas`: un caso de cliente vive en /casos/<slug> y también es un
+     proyecto, así que la entrada queda señalada ahí. */
+  { id: 'proyectos', tipo: 'ruta', destino: RUTA_PROYECTOS, rutas: [RUTA_CASOS] },
   { id: 'laboratorio', tipo: 'ruta', destino: RUTA_LABORATORIO },
   { id: 'contacto', tipo: 'ancla', ancla: 'contacto', secciones: ['contacto'] },
 ];
@@ -112,14 +115,12 @@ export const destinoDe = ({ tipo, destino, ancla }) =>
  */
 export const SECCIONES = [
   'que-construimos',
-  'capacidad',
-  'ofertas',
   'como-trabajamos',
-  'alternativas',
-  'entrega',
-  'transparencia',
-  'preguntas',
+  'destacados',
+  'sin-cajas-negras',
+  'ofertas',
   'del-laboratorio',
-  'quienes-somos',
+  'preguntas',
+  'es-tuyo',
   'contacto',
 ];

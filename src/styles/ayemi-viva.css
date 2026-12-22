@@ -1,0 +1,460 @@
+/* ==========================================================================
+   AYEMI · identidad viva (propuesta de edición 3.0)
+   --------------------------------------------------------------------------
+   Estilos de la portada viva: La Traza, El Campo, Emi vivo, el enrutador, las
+   ilustraciones monolineales, el modo planos y el modo captura.
+
+   Ni un color literal: todo sale de los roles con var(--ay-*). La
+   luminiscencia (§3.5 de la 3.0) se reserva para lo que conduce corriente:
+   pulsos, nodos encendidos y El Núcleo de Emi. Nunca texto ni botones.
+   ========================================================================== */
+
+:root {
+  /* §3.5 (3.0) · Luminiscencia: la corriente como luz. */
+  --ay-luz: 0 0 12px color-mix(in oklab, var(--ay-acento) 55%, transparent);
+  --ay-luz-materia: 0 0 12px color-mix(in oklab, var(--ay-materia) 50%, transparent);
+}
+
+/* ── Tipografía editorial a tamaño display (§3.9) ──────────────────────── */
+.viva-serif {
+  font-family: var(--ay-fuente-editorial);
+  font-weight: var(--ay-peso-regular);
+  letter-spacing: -0.01em;
+}
+
+/* ── Portada ───────────────────────────────────────────────────────────── */
+.viva-portada {
+  min-height: min(calc(100svh - var(--ay-esp-16)), 60rem);
+  display: flex;
+  align-items: center;
+}
+.viva-portada > div:last-child {
+  width: 100%;
+}
+
+/* El Campo se desvanece bajo el bloque de lectura (§3.11 de la 3.0: el
+   texto sobre El Campo lleva velo). En móvil vive en la mitad de Emi. */
+.viva-campo {
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 45%, black 80%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 45%, black 80%);
+}
+@media (min-width: 1024px) {
+  .viva-campo {
+    mask-image: linear-gradient(90deg, transparent 0%, transparent 34%, black 66%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 34%, black 66%);
+  }
+}
+.viva-campo canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+/* Globo de Emi: la cola apunta hacia él. */
+.viva-globo::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--ay-esp-2) * -1);
+  width: var(--ay-esp-4);
+  height: var(--ay-esp-4);
+  background: var(--ay-superficie-elevada);
+  border-right: 1px solid var(--ay-borde);
+  border-bottom: 1px solid var(--ay-borde);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* El Núcleo de la antena respira (§4.9 de la 3.0). */
+@keyframes viva-respira {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px var(--ay-cian-500));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px var(--ay-cian-500));
+  }
+}
+.emi-nucleo-respira {
+  animation: viva-respira var(--ay-dur-respiracion) var(--ay-curva-corriente) infinite;
+}
+
+/* Campo de texto del enrutador: foco de §5.3 (2 px de acento + desfase). */
+.viva-campo-texto {
+  transition: border-color var(--ay-dur-rapida) var(--ay-curva-estandar);
+}
+.viva-campo-texto:focus-visible {
+  outline: 2px solid var(--ay-acento);
+  outline-offset: 2px;
+  border-color: var(--ay-acento);
+}
+
+/* ── Ruta trazada: tres paradas unidas por una pista que se dibuja ─────── */
+.viva-ruta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ay-esp-6);
+}
+.viva-ruta::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: var(--ay-esp-2);
+  bottom: var(--ay-esp-2);
+  width: 2px;
+  background: var(--ay-acento);
+  transform-origin: top;
+  animation: viva-trazo var(--ay-dur-encendido) var(--ay-curva-corriente) both;
+}
+.viva-ruta-parada {
+  position: relative;
+  padding-left: var(--ay-esp-8);
+  animation: entrada var(--ay-dur-media) var(--ay-curva-entrada) both;
+}
+.viva-ruta-parada:nth-child(2) {
+  animation-delay: 200ms;
+}
+.viva-ruta-parada:nth-child(3) {
+  animation-delay: 400ms;
+}
+.viva-ruta-nodo {
+  position: absolute;
+  left: 0;
+  top: var(--ay-esp-1);
+  width: var(--ay-esp-4);
+  height: var(--ay-esp-4);
+  border-radius: var(--ay-radio-completo);
+  background: var(--ay-acento);
+  box-shadow: var(--ay-luz);
+}
+.viva-ruta-salida .viva-ruta-nodo {
+  background: var(--ay-materia);
+  box-shadow: var(--ay-luz-materia);
+}
+@keyframes viva-trazo {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ── La Traza (§2.3 bis de la 3.0) ─────────────────────────────────────── */
+.viva-traza {
+  z-index: 1;
+  overflow: visible;
+}
+.viva-traza path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.viva-traza-apagada {
+  stroke: var(--ay-borde-fuerte);
+}
+.viva-traza-encendida {
+  stroke: var(--ay-acento);
+}
+.viva-traza-nodo {
+  fill: var(--ay-borde-fuerte);
+  transition: fill var(--ay-dur-encendido) var(--ay-curva-corriente);
+}
+.viva-traza-nodo-on {
+  fill: var(--ay-acento);
+  filter: drop-shadow(0 0 6px var(--ay-acento));
+}
+.viva-traza-salida.viva-traza-nodo-on {
+  fill: var(--ay-materia);
+  filter: drop-shadow(0 0 8px var(--ay-materia));
+}
+.viva-traza-pulso {
+  fill: var(--ay-cian-300);
+  filter: drop-shadow(0 0 6px var(--ay-acento));
+  transition: opacity var(--ay-dur-rapida) linear;
+}
+
+/* ── Ilustraciones monolineales (§3.12): trazo constante, remate redondo ── */
+.viva-ilustracion text,
+.viva-demo svg text {
+  font-family: var(--ay-fuente-tecnica);
+}
+.viva-il-texto {
+  fill: var(--ay-texto-suave);
+  font-size: 12px;
+}
+.viva-il-texto-chico {
+  fill: var(--ay-texto);
+  font-size: 11px;
+}
+.viva-il-alerta {
+  fill: var(--ay-atencion-texto);
+  font-size: 16px;
+}
+.viva-il-traza,
+.viva-il-base,
+.viva-il-rango,
+.viva-il-llave-tallo {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.viva-il-traza {
+  stroke: var(--ay-acento);
+}
+.viva-il-discontinua {
+  stroke: var(--ay-atencion-texto);
+  stroke-dasharray: 4 6;
+}
+.viva-il-base {
+  stroke: var(--ay-borde-fuerte);
+}
+.viva-il-rango {
+  stroke: var(--ay-acento);
+  stroke-width: 6;
+}
+.viva-il-nodo {
+  fill: var(--ay-acento);
+}
+.viva-il-materia {
+  fill: var(--ay-materia);
+}
+.viva-il-hoja {
+  fill: none;
+  stroke: var(--ay-texto-tenue);
+  stroke-width: 2;
+}
+.viva-il-ok {
+  fill: color-mix(in oklab, var(--ay-exito-texto) 16%, transparent);
+  stroke: var(--ay-exito-texto);
+  stroke-width: 1.5;
+}
+.viva-il-pendiente {
+  fill: none;
+  stroke: var(--ay-borde-fuerte);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+.viva-il-llave {
+  fill: none;
+  stroke: var(--ay-materia);
+  stroke-width: 6;
+}
+.viva-il-llave-hueco {
+  fill: var(--ay-acento);
+}
+.viva-il-llave-tallo {
+  stroke: var(--ay-materia);
+  stroke-width: 6;
+}
+.viva-il-materia-texto {
+  fill: var(--ay-materia);
+  font-size: 12px;
+  font-weight: 700;
+}
+.viva-il-caja {
+  fill: var(--ay-lienzo);
+  stroke: var(--ay-borde-fuerte);
+  stroke-width: 1.5;
+}
+.viva-il-paquete {
+  fill: var(--ay-acento);
+  filter: drop-shadow(0 0 6px var(--ay-acento));
+}
+
+@keyframes viva-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.viva-fade {
+  animation: viva-fade var(--ay-dur-media) var(--ay-curva-entrada) both;
+}
+
+/* Paso activo de la ruta del método: su nodo se enciende. */
+.viva-paso {
+  cursor: default;
+}
+.viva-paso-activo {
+  box-shadow: inset 3px 0 0 var(--ay-acento);
+}
+
+/* Banco: filas y barras entran sin rebote. */
+.viva-fila {
+  animation: entrada var(--ay-dur-media) var(--ay-curva-entrada) both;
+}
+.viva-barra {
+  transition: height var(--ay-dur-lenta) var(--ay-curva-estandar);
+}
+.viva-placa img {
+  filter: drop-shadow(0 24px 32px color-mix(in oklab, var(--ay-grafito-950) 60%, transparent));
+}
+
+/* ── Cierre: la llave en Cobre ─────────────────────────────────────────── */
+.viva-cierre::before {
+  /* Un solo brillo de Cobre detrás de la llave: la salida del circuito. */
+  content: '';
+  position: absolute;
+  right: -10%;
+  top: 50%;
+  width: 640px;
+  height: 640px;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, color-mix(in oklab, var(--ay-materia) 18%, transparent), transparent 65%);
+  pointer-events: none;
+}
+.viva-cierre > * {
+  position: relative;
+}
+.viva-llave-anillo,
+.viva-llave-tallo {
+  fill: none;
+  stroke: var(--ay-materia);
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px color-mix(in oklab, var(--ay-materia) 50%, transparent));
+}
+.viva-llave-nucleo {
+  fill: var(--ay-cian-500);
+  animation: viva-respira var(--ay-dur-respiracion) var(--ay-curva-corriente) infinite;
+}
+
+/* ── Modo planos (§5.8 de la 3.0) ──────────────────────────────────────── */
+.viva-planos-icono {
+  width: var(--ay-esp-4);
+  height: var(--ay-esp-4);
+  border: 1.5px dashed currentColor;
+  border-radius: var(--ay-radio-xs);
+}
+
+[data-planos] body::before {
+  /* Retícula de 12 columnas, con el margen y el canal del sistema. */
+  content: '';
+  position: fixed;
+  inset: 0 max(var(--ay-margen), calc((100vw - var(--ay-cont-2xl)) / 2 + var(--ay-margen)));
+  z-index: 60;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--ay-acento) 9%, transparent) 0,
+    color-mix(in oklab, var(--ay-acento) 9%, transparent) calc((100% - 11 * var(--ay-canal)) / 12),
+    transparent calc((100% - 11 * var(--ay-canal)) / 12),
+    transparent calc((100% - 11 * var(--ay-canal)) / 12 + var(--ay-canal))
+  );
+}
+
+[data-planos] [data-plano] {
+  position: relative;
+  outline: 1px dashed var(--ay-acento);
+  outline-offset: -1px;
+}
+[data-planos] [data-plano]::after {
+  content: attr(data-plano);
+  position: absolute;
+  top: var(--ay-esp-2);
+  right: var(--ay-esp-2);
+  z-index: 55;
+  max-width: min(32rem, calc(100% - var(--ay-esp-4)));
+  padding: var(--ay-esp-2) var(--ay-esp-3);
+  border: 1px solid var(--ay-acento);
+  border-radius: var(--ay-radio-md);
+  background: var(--ay-lienzo-profundo);
+  color: var(--ay-texto);
+  font-family: var(--ay-fuente-tecnica);
+  font-size: var(--ay-texto-micro);
+  line-height: var(--ay-texto-micro-lh);
+  pointer-events: none;
+}
+/* Un bloque dentro de otro anota abajo, para no tapar su contenido ni la
+   nota de la sección que lo contiene. */
+[data-planos] [data-plano] [data-plano]::after {
+  top: auto;
+  bottom: var(--ay-esp-2);
+}
+[data-planos] [data-registro='funcional'] {
+  outline-color: var(--ay-texto-tenue);
+}
+
+/* ── Modo captura (§6.4 de la 3.0) ─────────────────────────────────────── */
+[data-captura] .ay-salto {
+  display: none;
+}
+.viva-captura {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--ay-lienzo);
+}
+/* En la captura cada sección enseña lo esencial: lo que la pieza de redes
+   puede leer en un vistazo. Nada se añade; solo se omite (§6.4 de la 3.0). */
+[data-captura] [data-captura-oculto] {
+  display: none !important;
+}
+[data-captura] .viva-portada {
+  min-height: 0;
+}
+.viva-captura-cuerpo {
+  flex: 1;
+  display: flex;
+  align-items: safe center;
+  overflow: hidden;
+}
+.viva-captura-cuerpo > section {
+  width: 100%;
+  min-height: 0;
+  padding-block: var(--ay-esp-8) !important;
+}
+.viva-captura-firma {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ay-esp-4) var(--ay-margen) var(--ay-esp-6);
+  border-top: 1px solid var(--ay-borde);
+}
+
+/* ── Movimiento reducido: queda el estado final, nada se mueve (§3.13) ─── */
+@media (prefers-reduced-motion: reduce) {
+  .emi-nucleo-respira,
+  .viva-llave-nucleo,
+  .viva-ruta::before,
+  .viva-ruta-parada,
+  .viva-fila,
+  .viva-fade {
+    animation: none !important;
+  }
+}
+[data-captura] .emi-nucleo-respira,
+[data-captura] .viva-llave-nucleo {
+  animation: none;
+}
+
+/* En 4:5 y 1:1 no caben el globo y Emi: se queda Emi, que es la imagen. */
+[data-captura='4x5'] .viva-globo,
+[data-captura='1x1'] .viva-globo,
+[data-captura='4x5'] .viva-entradilla,
+[data-captura='1x1'] .viva-entradilla {
+  display: none;
+}
+/* Emi entero y sin recortar contra el borde (§4.8): se escala, nunca se corta.
+   En la pieza a 2x mide 440 px (4:5) y 224 px (1:1): sobre el mínimo de 120 px. */
+[data-captura='4x5'] .viva-portada svg[data-emi-pose] {
+  height: 220px;
+  width: auto;
+}
+[data-captura='1x1'] .viva-portada svg[data-emi-pose] {
+  height: 112px;
+  width: auto;
+}
+[data-captura='1x1'] .viva-portada h1 {
+  margin-top: var(--ay-esp-3);
+}
+[data-captura='1x1'] .viva-portada > div:last-child {
+  gap: var(--ay-esp-4);
+  padding-block: 0 !important;
+}

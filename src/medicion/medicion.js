@@ -34,6 +34,9 @@ const EVENTOS = {
   clic_red_social: { ga4: 'clic_red_social', meta: 'ClicRedSocial', metaPropio: true },
   clic_demo: { ga4: 'clic_demo', meta: 'ClicDemo', metaPropio: true },
   caso_visto: { ga4: 'caso_visto', meta: 'ViewContent' },
+  /* Propuesta 3.0: el enrutador de la portada trazó una idea. Solo viajan
+     las líneas, nunca el texto de la idea. */
+  idea_enrutada: { ga4: 'idea_enrutada', meta: 'IdeaEnrutada', metaPropio: true },
 };
 
 const enNavegador = typeof window !== 'undefined';
