@@ -292,7 +292,10 @@ async function main() {
       /* Un solo dominio: todo lo absoluto de la plantilla sale de SITIO.url. */
       let html = conSameAs(plantilla.replaceAll('__SITIO_URL__', SITIO.url)).replace(
         '<div id="root"></div>',
-        `<div id="root">${cuerpo}</div>`
+        /* `data-ruta` dice para qué ruta se pintó este HTML: una ruta sin HTML
+           propio (/contacto, /en/, la 404) recibe el de la portada por la
+           reescritura de vercel.json, y main.jsx no debe hidratarla con él. */
+        `<div id="root" data-ruta="${ruta.url}">${cuerpo}</div>`
       );
 
       if (ruta.titulo) {
