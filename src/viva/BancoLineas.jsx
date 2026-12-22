@@ -323,7 +323,7 @@ const TarjetaLinea = ({ linea, t }) => {
         {materia ? (
           <Link
             to={RUTA_PCB}
-            className="luz-enlace inline-flex items-center gap-1 text-cuerpo-s font-bold text-acento hover:text-acento-hover"
+            className="luz-enlace inline-flex items-center gap-1 py-1 text-cuerpo-s font-bold text-acento hover:text-acento-hover"
           >
             {t('viva.banco.verPcb')} <IconoFlechaDerecha tamano={16} />
           </Link>
