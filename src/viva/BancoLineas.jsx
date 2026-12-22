@@ -58,7 +58,7 @@ const DemoPanel = ({ t }) => {
     <div className="viva-demo">
       <div className="flex items-center justify-between">
         <p className="text-titulo-4">{t('viva.banco.panel.titulo')}</p>
-        <p className="font-mono text-micro text-texto-suave">
+        <p data-captura-oculto="" className="font-mono text-micro text-texto-suave">
           {t('viva.banco.panel.actualizado', { s: datos.hace })}
         </p>
       </div>
@@ -74,7 +74,7 @@ const DemoPanel = ({ t }) => {
           </div>
         ))}
       </dl>
-      <div className="mt-6 flex h-28 items-end gap-2" aria-hidden="true">
+      <div className="viva-panel-barras mt-6 flex h-28 items-end gap-2" aria-hidden="true">
         {barras.map((b, i) => (
           <span
             key={i}
@@ -273,10 +273,10 @@ export const BancoLineas = () => {
             <span className="text-acento">{t('viva.banco.acento')}</span>
             {t('viva.banco.tituloDespues')}
           </h2>
-          <p className="mt-4 text-cuerpo-l text-texto-suave">{t('viva.banco.entradilla')}</p>
+          <p className="viva-entradilla mt-4 text-cuerpo-l text-texto-suave">{t('viva.banco.entradilla')}</p>
         </header>
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-12">
+        <div className="viva-rejilla-captura mt-16 grid gap-8 lg:grid-cols-12">
           <div
             data-captura-oculto=""
             role="tablist"

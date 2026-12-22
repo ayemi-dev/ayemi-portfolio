@@ -130,11 +130,11 @@ export const RutaMetodo = () => {
             <span className="text-acento">{t('viva.ruta.acento')}</span>
             {t('viva.ruta.tituloDespues')}
           </h2>
-          <p className="mt-4 text-cuerpo-l text-texto-suave">{t('viva.ruta.entradilla')}</p>
+          <p className="viva-entradilla mt-4 text-cuerpo-l text-texto-suave">{t('viva.ruta.entradilla')}</p>
         </header>
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <ol className="flex flex-col gap-6 lg:col-span-6">
+        <div className="viva-rejilla-captura mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <ol className="viva-pasos flex flex-col gap-6 lg:col-span-6">
             {pasos.map((paso, i) => (
               <li
                 key={paso.titulo}

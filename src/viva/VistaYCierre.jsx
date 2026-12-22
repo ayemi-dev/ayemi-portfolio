@@ -45,7 +45,7 @@ export const SinCajasNegras = () => {
             </Boton>
           </header>
 
-          <ol className="flex flex-col gap-4 lg:col-span-6 lg:col-start-7">
+          <ol className="viva-principios flex flex-col gap-4 lg:col-span-6 lg:col-start-7">
             {principios.map((p, i) => (
               <li key={p.titulo} className="viva-principio rounded-xl border border-borde p-6">
                 <p className="font-mono text-etiqueta text-acento">0{i + 1}</p>

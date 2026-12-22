@@ -451,6 +451,27 @@
   height: 112px;
   width: auto;
 }
+/* El banco y la ruta en captura: la demo entera o nada. Un panel cortado por la firma
+   parece un error, no un encuadre. «Actualizado hace» se oculta porque en un
+   fotograma congelado miente. */
+[data-captura] .viva-rejilla-captura {
+  margin-top: var(--ay-esp-8);
+}
+[data-captura='1x1'] .viva-panel-barras,
+[data-captura='og'] .viva-panel-barras,
+[data-captura='og'] .viva-entradilla,
+/* En og cabe un paso de la ruta con su ilustración, no cuatro. */
+[data-captura='og'] .viva-pasos > li:nth-child(n + 2),
+[data-captura='4x5'] .viva-pasos > li:nth-child(n + 2),
+[data-captura='1x1'] .viva-pasos > li:nth-child(n + 2),
+/* En los formatos cuadrados, Sin cajas negras es su argumento y su botón;
+   los principios no caben enteros y una tarjeta cortada no se publica. */
+[data-captura='4x5'] .viva-principios,
+[data-captura='1x1'] .viva-principios,
+/* En 9:16 caben los cuatro pasos si la entradilla de la ruta se va. */
+[data-captura='9x16'] #como-trabajamos .viva-entradilla {
+  display: none;
+}
 [data-captura='1x1'] .viva-portada h1 {
   margin-top: var(--ay-esp-3);
 }
