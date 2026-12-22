@@ -575,9 +575,13 @@ button.luz-pildora:hover {
     filter: none;
   }
 }
-[data-luz] .luz-intro {
-  animation: luz-intro var(--ay-dur-revelado) var(--ay-curva-revelado) both;
-  animation-delay: calc(var(--i, 0) * 110ms);
+/* La entrada de la portada es solo CSS desde el primer pintado: no espera a
+   EfectosLuz, que se monta cuando el navegador queda ocioso (§5.9). */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-captura]) .luz-intro {
+    animation: luz-intro var(--ay-dur-revelado) var(--ay-curva-revelado) both;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
 }
 
 /* ── Revelado al desplazar (EfectosLuz pone data-luz y .luz-visible) ───── */
@@ -914,4 +918,22 @@ main details:hover summary {
 }
 [data-captura='og'] #como-trabajamos figure {
   display: none;
+}
+
+/* ── Rendimiento (§5.9): lo que está bajo la primera pantalla no se maqueta
+   ni se pinta hasta acercarse. «auto» recuerda el alto real una vez visto,
+   así que la barra de avance y los anclajes no saltan después. ───────── */
+:is(
+    #que-construimos,
+    #como-trabajamos,
+    #destacados,
+    #sin-cajas-negras,
+    #ofertas,
+    #del-laboratorio,
+    #preguntas,
+    #es-tuyo,
+    #contacto
+  ) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }

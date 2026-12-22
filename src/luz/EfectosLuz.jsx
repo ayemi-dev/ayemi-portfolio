@@ -18,7 +18,8 @@ import { enCaptura } from '../viva/modos';
  *
  * Con movimiento reducido o en modo captura solo queda la luz del puntero:
  * nada se oculta ni se desplaza. El contenido prerenderizado se ve siempre;
- * el ocultamiento depende de data-luz, que se pone al hidratar.
+ * el ocultamiento depende de data-luz, que se pone cuando el navegador queda
+ * ocioso, y nunca oculta lo que ya está a la vista.
  */
 
 const acotar = (v) => Math.min(1, Math.max(0, v));
@@ -63,7 +64,9 @@ export const EfectosLuz = () => {
     };
     window.addEventListener('scroll', alDesplazar, { passive: true });
     window.addEventListener('resize', alDesplazar, { passive: true });
-    medir();
+    // La primera medida va en un fotograma, no durante la hidratación: leer
+    // posiciones ahí obligaba a recalcular el estilo de toda la página (§5.9).
+    alDesplazar();
 
     if (reducido) {
       return () => {
@@ -74,7 +77,6 @@ export const EfectosLuz = () => {
       };
     }
 
-    raiz.setAttribute('data-luz', '');
     // Pausa lo que sale de pantalla: aurora, anillos y órbitas no gastan
     // fotogramas mientras nadie los ve.
     const pausa = new IntersectionObserver((entradas) =>
@@ -96,6 +98,8 @@ export const EfectosLuz = () => {
         .querySelectorAll('main section h2:not([data-revela]), main .luz-tarjeta:not([data-revela])')
         .forEach((el) => {
           el.setAttribute('data-revela', '');
+          // Lo que ya está a la vista no se oculta para volver a entrar.
+          if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('luz-visible');
           if (el.classList.contains('luz-tarjeta') && el.parentElement) {
             const hermanas = [...el.parentElement.children];
             el.style.setProperty('--i', String(hermanas.indexOf(el) % 4));
@@ -103,7 +107,6 @@ export const EfectosLuz = () => {
         });
       document.querySelectorAll('[data-revela]:not(.luz-visible)').forEach((el) => io.observe(el));
     };
-    observar();
     // Las demos vivas cambian el DOM cada segundo: se agrupa en un fotograma.
     let pendiente = 0;
     const mo = new MutationObserver(() => {
@@ -113,13 +116,26 @@ export const EfectosLuz = () => {
           observar();
         });
     });
-    mo.observe(document.body, { childList: true, subtree: true });
+    // El revelado se monta cuando el navegador queda libre, fuera de la
+    // hidratación: marcar la página entera ahí era la tarea más larga (§5.9).
+    const ocioso = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 200));
+    const cancelarOcioso = window.cancelIdleCallback ?? clearTimeout;
+    const espera = ocioso(
+      () => {
+        observar();
+        raiz.setAttribute('data-luz', '');
+        const principal = document.querySelector('main');
+        if (principal) mo.observe(principal, { childList: true, subtree: true });
+      },
+      { timeout: 2000 }
+    );
 
     return () => {
       document.removeEventListener('pointermove', alMover);
       window.removeEventListener('scroll', alDesplazar);
       window.removeEventListener('resize', alDesplazar);
       cancelAnimationFrame(marco);
+      cancelarOcioso(espera);
       io.disconnect();
       pausa.disconnect();
       mo.disconnect();
