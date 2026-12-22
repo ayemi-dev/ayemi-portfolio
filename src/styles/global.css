@@ -20,6 +20,7 @@
 @import './ayemi-tokens.css';
 @import './ayemi-complementos.css';
 @import './ayemi-viva.css';
+@import './ayemi-luz.css';
 
 /* ==========================================================================
    VARIANTES DE TEMA
@@ -73,6 +74,14 @@
   --color-inherit: inherit;
   --color-white: #fff; /* ayemi-ok · neutro puro, legítimo para velos */
   --color-black: #000; /* ayemi-ok · neutro puro */
+
+  /* Propuesta 4.0 · Onix, el lienzo de la luz. */
+  --color-onix-950: var(--ay-onix-950);
+  --color-onix-900: var(--ay-onix-900);
+  --color-onix-850: var(--ay-onix-850);
+  --color-onix-800: var(--ay-onix-800);
+  --color-onix-700: var(--ay-onix-700);
+  --color-onix-600: var(--ay-onix-600);
 
   --color-grafito-950: var(--ay-grafito-950);
   --color-grafito-900: var(--ay-grafito-900);
@@ -153,6 +162,14 @@
 
   /* Los doce peldaños, cada uno con su peso, tracking e interlínea. Una sola
      utilidad deja el texto correcto y no hay forma de inventar un tamaño. */
+  --text-display-4xl: var(--ay-texto-display-4xl);
+  --text-display-4xl--line-height: var(--ay-texto-display-4xl-lh);
+  --text-display-4xl--letter-spacing: var(--ay-texto-display-4xl-track);
+  --text-display-4xl--font-weight: var(--ay-texto-display-4xl-peso);
+  --text-display-3xl: var(--ay-texto-display-3xl);
+  --text-display-3xl--line-height: var(--ay-texto-display-3xl-lh);
+  --text-display-3xl--letter-spacing: var(--ay-texto-display-3xl-track);
+  --text-display-3xl--font-weight: var(--ay-texto-display-3xl-peso);
   --text-display-2xl: var(--ay-texto-display-2xl);
   --text-display-2xl--line-height: var(--ay-texto-display-2xl-lh);
   --text-display-2xl--letter-spacing: var(--ay-texto-display-2xl-track);
@@ -222,6 +239,7 @@
   --radius-lg: var(--ay-radio-lg);
   --radius-xl: var(--ay-radio-xl);
   --radius-2xl: var(--ay-radio-2xl);
+  --radius-3xl: var(--ay-radio-3xl);
   --radius-completo: var(--ay-radio-completo);
 
   --container-lectura: var(--ay-cont-lectura);
@@ -236,6 +254,7 @@
   --ease-estandar: var(--ay-curva-estandar);
   --ease-entrada: var(--ay-curva-entrada);
   --ease-salida: var(--ay-curva-salida);
+  --ease-revelado: var(--ay-curva-revelado);
 
   /* Nada rebota: ninguna de estas animaciones tiene sobreimpulso. */
   --animate-latido: latido 2.4s ease-in-out infinite;

@@ -1,4 +1,4 @@
-/* AYEMI · Tokens de diseno v2.0.0
+/* AYEMI · Tokens de diseno v4.0.0
    Generado automaticamente. No editar a mano: modificar el generador.
    Fuente de verdad: Manual de Identidad Corporativa Ayemi v2.0 */
 
@@ -53,6 +53,13 @@
   --ay-cobre-100: #FDE3D3;
   --ay-cobre-050: #FEF3EC;
 
+  --ay-onix-950: #030406;
+  --ay-onix-900: #06080B;
+  --ay-onix-850: #0A0D11;
+  --ay-onix-800: #0F1318;
+  --ay-onix-700: #161B22;
+  --ay-onix-600: #1F252E;
+
   /* ---- Semanticos ------------------------------------------ */
   --ay-exito: #22C79B;
   --ay-info: #0BC5EA;
@@ -72,6 +79,14 @@
   --ay-peso-bold: 700;
   --ay-peso-extrabold: 800;
 
+  --ay-texto-display-4xl: 7.4375rem;
+  --ay-texto-display-4xl-peso: 700;
+  --ay-texto-display-4xl-track: -0.045em;
+  --ay-texto-display-4xl-lh: 0.98;
+  --ay-texto-display-3xl: 5.9375rem;
+  --ay-texto-display-3xl-peso: 700;
+  --ay-texto-display-3xl-track: -0.040em;
+  --ay-texto-display-3xl-lh: 1.0;
   --ay-texto-display-2xl: 4.7500rem;
   --ay-texto-display-2xl-peso: 800;
   --ay-texto-display-2xl-track: -0.030em;
@@ -147,6 +162,7 @@
   --ay-radio-lg: 10px;
   --ay-radio-xl: 16px;
   --ay-radio-2xl: 24px;
+  --ay-radio-3xl: 32px;
   --ay-radio-completo: 9999px;
 
   /* ---- Sombras --------------------------------------------- */
@@ -164,10 +180,12 @@
   --ay-dur-encendido: 600ms;
   --ay-dur-pulso: 1400ms;
   --ay-dur-respiracion: 4000ms;
+  --ay-dur-revelado: 900ms;
   --ay-curva-estandar: cubic-bezier(0.20, 0, 0.13, 1);
   --ay-curva-entrada: cubic-bezier(0.00, 0, 0.20, 1);
   --ay-curva-salida: cubic-bezier(0.40, 0, 1.00, 1);
   --ay-curva-corriente: cubic-bezier(0.65, 0, 0.35, 1);
+  --ay-curva-revelado: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* ---- Contenedores ---------------------------------------- */
   --ay-cont-sm: 640px;
@@ -183,12 +201,12 @@
 
 /* ===== Tema oscuro · por defecto ============================ */
 :root, [data-tema="oscuro"] {
-  --ay-lienzo: #0E1217;
-  --ay-superficie: #1A1D21;
-  --ay-superficie-elevada: #24282E;
-  --ay-borde: #24282E;
-  --ay-borde-fuerte: #333941;
-  --ay-texto: #E2E8F0;
+  --ay-lienzo: #06080B;
+  --ay-superficie: #0F1318;
+  --ay-superficie-elevada: #161B22;
+  --ay-borde: #161B22;
+  --ay-borde-fuerte: #1F252E;
+  --ay-texto: #F4F7FA;
   --ay-texto-suave: #949CA8;
   --ay-texto-tenue: #7A8391;
   --ay-acento: #0BC5EA;
@@ -197,12 +215,30 @@
   --ay-sobre-acento: #0E1217;
   --ay-materia: #E8743A;
   --ay-materia-suave: #2B1309;
+  --ay-cristal: rgb(255 255 255 / 0.035);
+  --ay-cristal-fuerte: rgb(255 255 255 / 0.06);
+  --ay-cristal-borde: rgb(255 255 255 / 0.09);
+  --ay-cristal-borde-fuerte: rgb(255 255 255 / 0.16);
+  --ay-cristal-brillo: inset 0 1px 0 0 rgb(255 255 255 / 0.08);
+  --ay-desenfoque: 20px;
+  --ay-resplandor-sm: 0 0 12px rgb(11 197 234 / 0.35);
+  --ay-resplandor-md: 0 0 32px rgb(11 197 234 / 0.3), 0 0 8px rgb(11 197 234 / 0.45);
+  --ay-resplandor-lg: 0 0 80px rgb(11 197 234 / 0.25), 0 0 24px rgb(11 197 234 / 0.35);
+  --ay-resplandor-materia: 0 0 40px rgb(232 116 58 / 0.35);
+  --ay-elevacion-1: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --ay-elevacion-2: 0 2px 4px rgb(0 0 0 / 0.5), 0 24px 48px -12px rgb(0 0 0 / 0.7);
+  --ay-elevacion-3: 0 4px 8px rgb(0 0 0 / 0.5), 0 48px 96px -24px rgb(0 0 0 / 0.8);
+  --ay-foco-luz: rgb(11 197 234 / 0.16);
+  --ay-foco-materia: rgb(232 116 58 / 0.14);
+  --ay-degradado-luz: linear-gradient(100deg, #F4F7FA 0%, #8AE7F8 38%, #22CDEE 64%, #8E9BF2 100%);
+  --ay-degradado-metal: linear-gradient(100deg, #F9C8AA 0%, #F08D57 45%, #C95D24 100%);
+  --ay-degradado-plata: linear-gradient(180deg, #F4F7FA 0%, #949CA8 100%);
   color-scheme: dark;
 }
 
 /* ===== Tema claro =========================================== */
 [data-tema="claro"] {
-  --ay-lienzo: #F4F7FA;
+  --ay-lienzo: #FBFBFD;
   --ay-superficie: #FFFFFF;
   --ay-superficie-elevada: #FFFFFF;
   --ay-borde: #BFC6D0;
@@ -216,12 +252,30 @@
   --ay-sobre-acento: #FFFFFF;
   --ay-materia: #8A3D17;
   --ay-materia-suave: #FEF3EC;
+  --ay-cristal: rgb(255 255 255 / 0.6);
+  --ay-cristal-fuerte: rgb(255 255 255 / 0.82);
+  --ay-cristal-borde: rgb(14 18 23 / 0.08);
+  --ay-cristal-borde-fuerte: rgb(14 18 23 / 0.16);
+  --ay-cristal-brillo: inset 0 1px 0 0 rgb(255 255 255 / 0.9);
+  --ay-desenfoque: 20px;
+  --ay-resplandor-sm: 0 0 12px rgb(11 197 234 / 0.25);
+  --ay-resplandor-md: 0 0 32px rgb(11 197 234 / 0.22);
+  --ay-resplandor-lg: 0 0 80px rgb(11 197 234 / 0.2);
+  --ay-resplandor-materia: 0 0 40px rgb(232 116 58 / 0.25);
+  --ay-elevacion-1: 0 1px 2px rgb(14 18 23 / 0.06), 0 8px 24px -8px rgb(14 18 23 / 0.12);
+  --ay-elevacion-2: 0 2px 4px rgb(14 18 23 / 0.06), 0 24px 48px -12px rgb(14 18 23 / 0.16);
+  --ay-elevacion-3: 0 4px 8px rgb(14 18 23 / 0.06), 0 48px 96px -24px rgb(14 18 23 / 0.22);
+  --ay-foco-luz: rgb(11 197 234 / 0.12);
+  --ay-foco-materia: rgb(232 116 58 / 0.1);
+  --ay-degradado-luz: linear-gradient(100deg, #0E1217 0%, #0F5261 45%, #0E6478 70%, #2637A8 100%);
+  --ay-degradado-metal: linear-gradient(100deg, #A94B1C 0%, #8A3D17 60%, #4D2210 100%);
+  --ay-degradado-plata: linear-gradient(180deg, #0E1217 0%, #333941 100%);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-tema]) {
-    --ay-lienzo: #F4F7FA;
+    --ay-lienzo: #FBFBFD;
     --ay-superficie: #FFFFFF;
     --ay-superficie-elevada: #FFFFFF;
     --ay-borde: #BFC6D0;
@@ -235,6 +289,24 @@
     --ay-sobre-acento: #FFFFFF;
     --ay-materia: #8A3D17;
     --ay-materia-suave: #FEF3EC;
+    --ay-cristal: rgb(255 255 255 / 0.6);
+    --ay-cristal-fuerte: rgb(255 255 255 / 0.82);
+    --ay-cristal-borde: rgb(14 18 23 / 0.08);
+    --ay-cristal-borde-fuerte: rgb(14 18 23 / 0.16);
+    --ay-cristal-brillo: inset 0 1px 0 0 rgb(255 255 255 / 0.9);
+    --ay-desenfoque: 20px;
+    --ay-resplandor-sm: 0 0 12px rgb(11 197 234 / 0.25);
+    --ay-resplandor-md: 0 0 32px rgb(11 197 234 / 0.22);
+    --ay-resplandor-lg: 0 0 80px rgb(11 197 234 / 0.2);
+    --ay-resplandor-materia: 0 0 40px rgb(232 116 58 / 0.25);
+    --ay-elevacion-1: 0 1px 2px rgb(14 18 23 / 0.06), 0 8px 24px -8px rgb(14 18 23 / 0.12);
+    --ay-elevacion-2: 0 2px 4px rgb(14 18 23 / 0.06), 0 24px 48px -12px rgb(14 18 23 / 0.16);
+    --ay-elevacion-3: 0 4px 8px rgb(14 18 23 / 0.06), 0 48px 96px -24px rgb(14 18 23 / 0.22);
+    --ay-foco-luz: rgb(11 197 234 / 0.12);
+    --ay-foco-materia: rgb(232 116 58 / 0.1);
+    --ay-degradado-luz: linear-gradient(100deg, #0E1217 0%, #0F5261 45%, #0E6478 70%, #2637A8 100%);
+    --ay-degradado-metal: linear-gradient(100deg, #A94B1C 0%, #8A3D17 60%, #4D2210 100%);
+    --ay-degradado-plata: linear-gradient(180deg, #0E1217 0%, #333941 100%);
     color-scheme: light;
   }
 }
