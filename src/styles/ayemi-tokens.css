@@ -41,6 +41,18 @@
   --ay-verde-300: #7ADFC3;
   --ay-verde-100: #D2F6EB;
 
+  --ay-cobre-950: #2B1309;
+  --ay-cobre-900: #4D2210;
+  --ay-cobre-800: #8A3D17;
+  --ay-cobre-700: #A94B1C;
+  --ay-cobre-600: #C95D24;
+  --ay-cobre-500: #E8743A;
+  --ay-cobre-400: #F08D57;
+  --ay-cobre-300: #F5A77B;
+  --ay-cobre-200: #F9C8AA;
+  --ay-cobre-100: #FDE3D3;
+  --ay-cobre-050: #FEF3EC;
+
   /* ---- Semanticos ------------------------------------------ */
   --ay-exito: #22C79B;
   --ay-info: #0BC5EA;
@@ -149,9 +161,13 @@
   --ay-dur-rapida: 150ms;
   --ay-dur-media: 240ms;
   --ay-dur-lenta: 400ms;
+  --ay-dur-encendido: 600ms;
+  --ay-dur-pulso: 1400ms;
+  --ay-dur-respiracion: 4000ms;
   --ay-curva-estandar: cubic-bezier(0.20, 0, 0.13, 1);
   --ay-curva-entrada: cubic-bezier(0.00, 0, 0.20, 1);
   --ay-curva-salida: cubic-bezier(0.40, 0, 1.00, 1);
+  --ay-curva-corriente: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* ---- Contenedores ---------------------------------------- */
   --ay-cont-sm: 640px;
@@ -179,6 +195,8 @@
   --ay-acento-hover: #22CDEE;
   --ay-acento-activo: #08A0C0;
   --ay-sobre-acento: #0E1217;
+  --ay-materia: #E8743A;
+  --ay-materia-suave: #2B1309;
   color-scheme: dark;
 }
 
@@ -196,6 +214,8 @@
   --ay-acento-hover: #0A7F98;
   --ay-acento-activo: #0F5261;
   --ay-sobre-acento: #FFFFFF;
+  --ay-materia: #8A3D17;
+  --ay-materia-suave: #FEF3EC;
   color-scheme: light;
 }
 
@@ -213,6 +233,8 @@
     --ay-acento-hover: #0A7F98;
     --ay-acento-activo: #0F5261;
     --ay-sobre-acento: #FFFFFF;
+    --ay-materia: #8A3D17;
+    --ay-materia-suave: #FEF3EC;
     color-scheme: light;
   }
 }

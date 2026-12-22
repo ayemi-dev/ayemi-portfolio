@@ -50,6 +50,16 @@ export interface EmiProps extends Omit<SVGProps<SVGSVGElement>, 'width' | 'heigh
   titulo?: string | null;
   /** Anima el flotado y el rostro `procesando`. Respeta prefers-reduced-motion. */
   animada?: boolean;
+  /**
+   * Propuesta 3.0, §4.9 · Microgesto «mirada»: desplaza el rostro entero (ojos
+   * y boca) dentro de la pantalla. Unidades del lienzo; se recorta a ±14 en x
+   * y ±10 en y. El cuerpo, los brazos y la antena no se mueven.
+   */
+  mirada?: { x: number; y: number };
+  /** Propuesta 3.0, §4.9 · Microgesto «parpadeo»: 0 abiertos, 1 cerrados. */
+  parpado?: number;
+  /** Propuesta 3.0, §3.5 · El Núcleo de la antena respira con luminiscencia. */
+  respira?: boolean;
 }
 
 /** Expresion sugerida para cada estado de interfaz. */
@@ -77,73 +87,121 @@ const PALETA = {
   brazoBajo: '#BFC6D0',
 } as const;
 
-const ROSTROS: Record<ExpresionEmi, React.ReactNode> = {
+const ROSTROS: Record<ExpresionEmi, { ojos: React.ReactNode; boca: React.ReactNode }> = {
   // Estado por defecto. Bienvenidas, exito general, onboarding.
-  feliz: (
-    <>
-      <circle cx="212.0" cy="236.0" r="23.0" fill="#0BC5EA"/>
-      <circle cx="300.0" cy="236.0" r="23.0" fill="#0BC5EA"/>
-      <path d="M 222.0 274.0 Q 256.0 298.0 290.0 274.0" fill="none" stroke="#0BC5EA" strokeWidth="9.0" strokeLinecap="round"/>
-    </>
-  ),
+  feliz: {
+    ojos: (
+      <>
+        <circle cx="212.0" cy="236.0" r="23.0" fill="#0BC5EA"/>
+        <circle cx="300.0" cy="236.0" r="23.0" fill="#0BC5EA"/>
+      </>
+    ),
+    boca: (
+      <>
+        <path d="M 222.0 274.0 Q 256.0 298.0 290.0 274.0" fill="none" stroke="#0BC5EA" strokeWidth="9.0" strokeLinecap="round"/>
+      </>
+    ),
+  },
   // Escuchando. Formularios, chat de soporte, preguntas.
-  atento: (
-    <>
-      <circle cx="212.0" cy="236.0" r="23.0" fill="#0BC5EA"/>
-      <circle cx="300.0" cy="236.0" r="23.0" fill="#0BC5EA"/>
-      <circle cx="256.0" cy="282.0" r="11" fill="none" stroke="#0BC5EA" strokeWidth="8"/>
-    </>
-  ),
+  atento: {
+    ojos: (
+      <>
+        <circle cx="212.0" cy="236.0" r="23.0" fill="#0BC5EA"/>
+        <circle cx="300.0" cy="236.0" r="23.0" fill="#0BC5EA"/>
+      </>
+    ),
+    boca: (
+      <>
+        <circle cx="256.0" cy="282.0" r="11" fill="none" stroke="#0BC5EA" strokeWidth="8"/>
+      </>
+    ),
+  },
   // Carga, despliegue en curso, calculo. Animable.
-  procesando: (
-    <>
-      <rect x="192.0" y="230.5" width="40.0" height="11.0" rx="5.5" fill="#0BC5EA"/>
-      <rect x="280.0" y="230.5" width="40.0" height="11.0" rx="5.5" fill="#0BC5EA"/>
-      <circle cx="236.0" cy="282.0" r="6" fill="#0BC5EA" opacity="1"/>
-      <circle cx="256.0" cy="282.0" r="6" fill="#0BC5EA" opacity="0.65"/>
-      <circle cx="276.0" cy="282.0" r="6" fill="#0BC5EA" opacity="0.35"/>
-    </>
-  ),
+  procesando: {
+    ojos: (
+      <>
+        <rect x="192.0" y="230.5" width="40.0" height="11.0" rx="5.5" fill="#0BC5EA"/>
+        <rect x="280.0" y="230.5" width="40.0" height="11.0" rx="5.5" fill="#0BC5EA"/>
+      </>
+    ),
+    boca: (
+      <>
+        <circle cx="236.0" cy="282.0" r="6" fill="#0BC5EA" opacity="1"/>
+        <circle cx="256.0" cy="282.0" r="6" fill="#0BC5EA" opacity="0.65"/>
+        <circle cx="276.0" cy="282.0" r="6" fill="#0BC5EA" opacity="0.35"/>
+      </>
+    ),
+  },
   // Despliegue correcto, hito alcanzado, pago confirmado.
-  celebrando: (
-    <>
-      <path d="M 190.0 244.0 Q 212.0 214.0 234.0 244.0" fill="none" stroke="#0BC5EA" strokeWidth="11" strokeLinecap="round"/>
-      <path d="M 278.0 244.0 Q 300.0 214.0 322.0 244.0" fill="none" stroke="#0BC5EA" strokeWidth="11" strokeLinecap="round"/>
-      <path d="M 216.0 271.0 Q 256.0 304.0 296.0 271.0" fill="none" stroke="#0BC5EA" strokeWidth="10" strokeLinecap="round"/>
-    </>
-  ),
+  celebrando: {
+    ojos: (
+      <>
+        <path d="M 190.0 244.0 Q 212.0 214.0 234.0 244.0" fill="none" stroke="#0BC5EA" strokeWidth="11" strokeLinecap="round"/>
+        <path d="M 278.0 244.0 Q 300.0 214.0 322.0 244.0" fill="none" stroke="#0BC5EA" strokeWidth="11" strokeLinecap="round"/>
+      </>
+    ),
+    boca: (
+      <>
+        <path d="M 216.0 271.0 Q 256.0 304.0 296.0 271.0" fill="none" stroke="#0BC5EA" strokeWidth="10" strokeLinecap="round"/>
+      </>
+    ),
+  },
   // Advertencia recuperable. Cuota, aviso, confirmacion.
-  alerta: (
-    <>
-      <circle cx="212.0" cy="236.0" r="23.0" fill="#F5A524"/>
-      <circle cx="300.0" cy="236.0" r="23.0" fill="#F5A524"/>
-      <path d="M 232.0 282.0 L 280.0 282.0" fill="none" stroke="#F5A524" strokeWidth="9" strokeLinecap="round"/>
-    </>
-  ),
+  alerta: {
+    ojos: (
+      <>
+        <circle cx="212.0" cy="236.0" r="23.0" fill="#F5A524"/>
+        <circle cx="300.0" cy="236.0" r="23.0" fill="#F5A524"/>
+      </>
+    ),
+    boca: (
+      <>
+        <path d="M 232.0 282.0 L 280.0 282.0" fill="none" stroke="#F5A524" strokeWidth="9" strokeLinecap="round"/>
+      </>
+    ),
+  },
   // Fallo bloqueante. 500, conexion perdida, build roto.
-  error: (
-    <>
-      <path d="M 197.0 221.0 L 227.0 251.0 M 227.0 221.0 L 197.0 251.0" fill="none" stroke="#F0475E" strokeWidth="11" strokeLinecap="round"/>
-      <path d="M 285.0 221.0 L 315.0 251.0 M 315.0 221.0 L 285.0 251.0" fill="none" stroke="#F0475E" strokeWidth="11" strokeLinecap="round"/>
-      <path d="M 238.0 282.0 L 274.0 282.0" fill="none" stroke="#F0475E" strokeWidth="9" strokeLinecap="round"/>
-    </>
-  ),
+  error: {
+    ojos: (
+      <>
+        <path d="M 197.0 221.0 L 227.0 251.0 M 227.0 221.0 L 197.0 251.0" fill="none" stroke="#F0475E" strokeWidth="11" strokeLinecap="round"/>
+        <path d="M 285.0 221.0 L 315.0 251.0 M 315.0 221.0 L 285.0 251.0" fill="none" stroke="#F0475E" strokeWidth="11" strokeLinecap="round"/>
+      </>
+    ),
+    boca: (
+      <>
+        <path d="M 238.0 282.0 L 274.0 282.0" fill="none" stroke="#F0475E" strokeWidth="9" strokeLinecap="round"/>
+      </>
+    ),
+  },
   // Estado vacio. Sin resultados, bandeja limpia, 404.
-  vacio: (
-    <>
-      <rect x="197.0" y="230.5" width="30" height="11" rx="5.5" fill="#0BC5EA"/>
-      <rect x="285.0" y="230.5" width="30" height="11" rx="5.5" fill="#0BC5EA"/>
-      <path d="M 240.0 282.0 L 272.0 282.0" fill="none" stroke="#0BC5EA" strokeWidth="9" strokeLinecap="round"/>
-    </>
-  ),
+  vacio: {
+    ojos: (
+      <>
+        <rect x="197.0" y="230.5" width="30" height="11" rx="5.5" fill="#0BC5EA"/>
+        <rect x="285.0" y="230.5" width="30" height="11" rx="5.5" fill="#0BC5EA"/>
+      </>
+    ),
+    boca: (
+      <>
+        <path d="M 240.0 282.0 L 272.0 282.0" fill="none" stroke="#0BC5EA" strokeWidth="9" strokeLinecap="round"/>
+      </>
+    ),
+  },
   // Inactividad, sesion en pausa, modo ahorro.
-  reposo: (
-    <>
-      <rect x="195.0" y="232.0" width="34" height="8" rx="4.0" fill="#0BC5EA"/>
-      <rect x="283.0" y="232.0" width="34" height="8" rx="4.0" fill="#0BC5EA"/>
-      <path d="M 238.0 278.0 Q 256.0 290.0 274.0 278.0" fill="none" stroke="#0BC5EA" strokeWidth="8" strokeLinecap="round"/>
-    </>
-  ),
+  reposo: {
+    ojos: (
+      <>
+        <rect x="195.0" y="232.0" width="34" height="8" rx="4.0" fill="#0BC5EA"/>
+        <rect x="283.0" y="232.0" width="34" height="8" rx="4.0" fill="#0BC5EA"/>
+      </>
+    ),
+    boca: (
+      <>
+        <path d="M 238.0 278.0 Q 256.0 290.0 274.0 278.0" fill="none" stroke="#0BC5EA" strokeWidth="8" strokeLinecap="round"/>
+      </>
+    ),
+  },
 };
 
 const BRAZOS: Record<PoseEmi, { izq: string; der: string }> = {
@@ -180,6 +238,9 @@ export function Emi({
   alto = 200,
   titulo = 'Emi',
   animada = false,
+  mirada,
+  parpado = 0,
+  respira = false,
   ...resto
 }: EmiProps) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -200,6 +261,10 @@ export function Emi({
     : LIENZO.ancho / LIENZO.alto;
 
   const brazos = BRAZOS[pose];
+  const rostro = ROSTROS[expresion];
+  const mx = Math.max(-14, Math.min(14, mirada?.x ?? 0));
+  const my = Math.max(-10, Math.min(10, mirada?.y ?? 0));
+  const cierre = Math.max(0, Math.min(1, parpado));
 
   return (
     <svg
@@ -285,7 +350,11 @@ export function Emi({
           strokeWidth="11"
           strokeLinecap="round"
         />
-        <circle cx="256" cy="40" r="21" fill={PALETA.nucleo} />
+        <circle
+          cx="256" cy="40" r="21"
+          fill={PALETA.nucleo}
+          className={respira ? 'emi-nucleo-respira' : undefined}
+        />
 
         {/* Auriculares */}
         <rect x="84" y="176" width="36" height="84" rx="18" fill={PALETA.visera} />
@@ -318,7 +387,34 @@ export function Emi({
           <path d="M 164.0 287.0 L 164.0 300.0 L 177.0 300.0" />
           <path d="M 335.0 300.0 L 348.0 300.0 L 348.0 287.0" />
         </g>
-        {ROSTROS[expresion]}
+        {/* §4.4 · La expresión vive solo en la pantalla. La mirada mueve el
+            rostro entero; el parpadeo cierra solo los ojos, sobre su centro. */}
+        <g
+          data-emi-rostro=""
+          style={
+            mirada
+              ? {
+                  transform: `translate(${mx}px, ${my}px)`,
+                  transition: 'transform var(--ay-dur-media) var(--ay-curva-estandar)',
+                }
+              : undefined
+          }
+        >
+          <g
+            style={
+              cierre
+                ? {
+                    transformBox: 'fill-box',
+                    transformOrigin: 'center',
+                    transform: `scaleY(${Math.max(0.08, 1 - cierre)})`,
+                  }
+                : undefined
+            }
+          >
+            {rostro.ojos}
+          </g>
+          {rostro.boca}
+        </g>
       </g>
     </svg>
   );
