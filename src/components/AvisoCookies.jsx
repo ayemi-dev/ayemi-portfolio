@@ -54,7 +54,7 @@ export const AvisoCookies = () => {
       <div className="rounded-lg border border-borde bg-superficie-elevada p-4 shadow-lg">
         <p className="text-cuerpo-s text-texto-suave">
           {t('cookies.texto')}{' '}
-          <Link to={RUTA_PRIVACIDAD} className="text-acento hover:text-acento-hover">
+          <Link to={RUTA_PRIVACIDAD} className="text-acento underline underline-offset-2 hover:text-acento-hover">
             {t('cookies.enlace')}
           </Link>
           .

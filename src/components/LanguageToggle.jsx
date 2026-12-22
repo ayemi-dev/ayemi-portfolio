@@ -27,7 +27,8 @@ export const LanguageToggle = () => {
       type="button"
       onClick={() => i18n.changeLanguage(idiomaSiguiente)}
       className="ay-toque inline-flex h-10 min-w-10 items-center justify-center rounded-md border border-borde bg-superficie px-3 font-mono text-etiqueta text-texto-suave uppercase transition-colors duration-rapida ease-estandar hover:border-borde-fuerte hover:text-texto"
-      aria-label={t('controles.idioma')}
+      // WCAG 2.5.3 · el nombre accesible empieza por el texto visible.
+      aria-label={`${idiomaSiguiente.toUpperCase()}, ${t('controles.idioma')}`}
       title={t('controles.idioma')}
       lang={idiomaSiguiente}
     >
