@@ -17,6 +17,10 @@ import { ICONO_LINEA } from './lineasIconos';
  * paso y lo que le quedaría a su nombre. La ruta sale por WhatsApp con la
  * idea ya escrita.
  *
+ * Propuesta 4.0 (Luz y materia): aurora y horizonte de luz detrás, titular en
+ * plata y luz, la barra de órdenes de cristal con borde de luz giratorio y Emi
+ * en un escenario. Al bajar, el contenido se aleja (data-desplaza="salida").
+ *
  * Registro expresivo en el fondo (El Campo) y funcional en el formulario
  * (§3.0: por bloques, nunca mezclados). El h1 alterna serif y sans por
  * bloques, no en la misma línea (§3.9).
@@ -109,51 +113,76 @@ export const PortadaViva = () => {
       id="inicio"
       data-registro="expresivo"
       data-plano={t('viva.planos.notas.portada')}
-      className="viva-portada relative isolate overflow-hidden"
+      data-foco=""
+      data-desplaza="salida"
+      data-pausa=""
+      className="viva-portada luz-portada relative isolate overflow-hidden"
     >
-      {/* El Campo: ocupa toda la portada y se desvanece bajo el texto. */}
+      {/* Propuesta 4.0 · Aurora, El Campo como textura y el horizonte de luz. */}
+      <div className="luz-aurora" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
       <div className="viva-campo absolute inset-0 -z-10" aria-hidden="false">
         <CampoCorriente className="h-full w-full" alt={t('viva.portada.campoAlt')} />
       </div>
+      <div className="luz-horizonte" aria-hidden="true" />
 
       <div
-        className="mx-auto grid max-w-2xl items-center gap-12 lg:grid-cols-12 lg:gap-8"
-        style={{ paddingInline: 'var(--ay-margen)', paddingBlock: 'var(--ay-esp-20) var(--ay-esp-16)' }}
+        className="luz-portada-contenido mx-auto grid max-w-2xl items-center gap-12 lg:grid-cols-12 lg:gap-8"
+        style={{
+          paddingInline: 'var(--ay-margen)',
+          paddingBlock: 'calc(var(--ay-esp-24) + var(--ay-esp-8)) var(--ay-esp-32)',
+        }}
       >
         {/* ── Mensaje y enrutador ───────────────────────────────────────── */}
-        <div className="viva-velo lg:col-span-7">
-          <p className="ay-microetiqueta font-mono text-etiqueta uppercase text-acento">
+        <div className="lg:col-span-7">
+          <p
+            className="luz-intro luz-pildora px-4 py-2 font-mono text-etiqueta uppercase text-texto-suave"
+            style={{ '--i': 0 }}
+          >
+            <span className="luz-punto" aria-hidden="true" />
             {t('viva.portada.etiqueta')}
           </p>
 
-          <h1 className="mt-6">
-            <span className="viva-serif block text-display-xl md:text-display-2xl">
+          <h1 className="mt-8">
+            <span
+              className="luz-intro luz-texto-plata block pb-2 text-display-xl md:text-display-2xl xl:text-display-3xl"
+              style={{ '--i': 1 }}
+            >
               {t('viva.portada.tituloSerif')}
             </span>
-            <span className="mt-2 block text-display-l md:text-display-xl">
+            <span className="luz-intro block text-display-l md:text-display-xl" style={{ '--i': 2 }}>
               {t('viva.portada.tituloAntes')}
-              <span className="text-acento">{t('viva.portada.tituloAcento')}</span>
+              <span className="luz-texto-luz">{t('viva.portada.tituloAcento')}</span>
               {t('viva.portada.tituloDespues')}
             </span>
           </h1>
 
-          <p className="viva-entradilla mt-6 max-w-lectura text-cuerpo-l text-texto-suave">
+          <p
+            className="viva-entradilla luz-intro mt-8 max-w-lectura text-cuerpo-l text-texto-suave"
+            style={{ '--i': 3 }}
+          >
             {t('viva.portada.descripcion')}
           </p>
 
           {/* ── Enrutador (registro funcional) ──────────────────────────── */}
           <div
             data-captura-oculto=""
-            className="viva-enrutador mt-10 rounded-xl border border-borde bg-superficie p-6"
+            className="viva-enrutador luz-intro mt-10"
+            style={{ '--i': 4 }}
             data-registro="funcional"
             data-plano={t('viva.planos.notas.enrutador')}
           >
             {!resultado ? (
               <form onSubmit={alEnviar} noValidate>
-                <label htmlFor={idCampo} className="text-titulo-4">
+                <label htmlFor={idCampo} className="text-cuerpo-s font-bold text-texto-suave">
                   {t('viva.enrutador.etiqueta')}
                 </label>
-                <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                {/* La barra de órdenes: cristal con un borde de luz que gira. */}
+                <div className="luz-orden mt-3">
+                <div className="luz-orden-interior flex flex-col gap-2 p-2 sm:flex-row sm:items-center sm:pl-5">
                   <input
                     ref={campo}
                     id={idCampo}
@@ -168,7 +197,7 @@ export const PortadaViva = () => {
                     placeholder={ejemplos[0]}
                     aria-describedby={`${idCampo}-nota`}
                     aria-invalid={aviso ? true : undefined}
-                    className="viva-campo-texto h-12 min-w-0 flex-1 rounded-md border border-borde-fuerte bg-lienzo px-4 text-cuerpo text-texto placeholder:text-texto-tenue hover:border-texto-tenue"
+                    className="luz-orden-campo h-12 min-w-0 flex-1 px-3 text-cuerpo-l text-texto sm:px-0"
                   />
                   <Boton
                     variante="primario"
@@ -179,6 +208,7 @@ export const PortadaViva = () => {
                     {estado === 'procesando' ? t('viva.enrutador.trazando') : t('viva.enrutador.boton')}
                   </Boton>
                 </div>
+                </div>
                 {aviso && (
                   <p className="mt-2 text-cuerpo-s text-atencion" role="alert">
                     {aviso}
@@ -186,13 +216,13 @@ export const PortadaViva = () => {
                 )}
 
                 <p className="mt-6 text-micro text-texto-tenue">{t('viva.enrutador.ejemplosEtiqueta')}</p>
-                <ul className="mt-2 flex flex-wrap gap-2">
+                <ul className="mt-3 flex flex-wrap gap-2">
                   {ejemplos.map((ejemplo) => (
                     <li key={ejemplo}>
                       <button
                         type="button"
                         onClick={() => usarEjemplo(ejemplo)}
-                        className="ay-toque rounded-completo border border-borde px-3 py-1 text-cuerpo-s text-texto-suave transition-colors duration-rapida ease-estandar hover:border-acento hover:text-texto"
+                        className="ay-toque luz-pildora px-4 py-2 text-cuerpo-s text-texto-suave"
                       >
                         {ejemplo}
                       </button>
@@ -204,7 +234,7 @@ export const PortadaViva = () => {
                 </p>
               </form>
             ) : (
-              <div className="viva-resultado">
+              <div className="viva-resultado luz-tarjeta p-6 sm:p-8" data-foco="" data-encendida="">
                 <p className="font-mono text-etiqueta uppercase text-acento">
                   {t('viva.enrutador.resultadoEtiqueta')}
                 </p>
@@ -267,29 +297,45 @@ export const PortadaViva = () => {
           </div>
         </div>
 
-        {/* ── Emi vivo ──────────────────────────────────────────────────── */}
+        {/* ── Emi vivo, en su escenario (4.0: Emi se presenta como producto) ── */}
         <div
-          className="flex flex-col items-center gap-6 lg:col-span-5"
+          className="luz-intro flex justify-center lg:col-span-5"
+          style={{ '--i': 3 }}
           data-plano={t('viva.planos.notas.emi')}
         >
-          <div className="viva-globo relative max-w-sm rounded-xl border border-borde bg-superficie-elevada px-6 py-4 text-cuerpo">
-            <p aria-live="polite">{t(`viva.emi.${emi.voz}`)}</p>
+          <div className="relative flex w-full max-w-md flex-col">
+            <div className="luz-escenario aspect-square w-full">
+              <div className="luz-escenario-halo" aria-hidden="true" />
+              <div className="luz-escenario-disco" aria-hidden="true" />
+              {/* Tres capas: la fija y dos que giran enteras (GPU) en sentidos opuestos. */}
+              <svg className="luz-escenario-anillos" viewBox="0 0 400 400" aria-hidden="true">
+                <circle cx="200" cy="200" r="198" className="luz-anillo-fino" />
+              </svg>
+              <svg className="luz-escenario-anillos luz-giro-horario" viewBox="0 0 400 400" aria-hidden="true">
+                <circle cx="200" cy="200" r="198" className="luz-anillo-arco" strokeDasharray="140 1104" />
+              </svg>
+              <svg className="luz-escenario-anillos luz-giro-antihorario" viewBox="0 0 400 400" aria-hidden="true">
+                <circle cx="200" cy="200" r="176" className="luz-anillo-guiones" />
+                <circle cx="200" cy="200" r="176" className="luz-anillo-arco-materia" strokeDasharray="70 1036" />
+              </svg>
+              <div className="luz-escenario-suelo" aria-hidden="true" />
+              <div ref={refEmi}>
+                <Emi
+                  expresion={emi.expresion}
+                  pose={emi.pose}
+                  alto={260}
+                  animada
+                  respira
+                  mirada={mirada}
+                  parpado={parpado}
+                  titulo={null}
+                />
+              </div>
+            </div>
+            <div className="viva-globo luz-globo luz-cristal relative order-first mb-2 max-w-xs self-start px-5 py-3 text-cuerpo lg:absolute lg:-left-4 lg:-top-2 lg:order-none lg:mb-0">
+              <p aria-live="polite">{t(`viva.emi.${emi.voz}`)}</p>
+            </div>
           </div>
-          <div ref={refEmi}>
-            <Emi
-              expresion={emi.expresion}
-              pose={emi.pose}
-              alto={300}
-              animada
-              respira
-              mirada={mirada}
-              parpado={parpado}
-              titulo={null}
-            />
-          </div>
-          <p data-captura-oculto="" className="hidden font-mono text-micro text-texto-tenue lg:block">
-            {t('viva.portada.pista')}
-          </p>
         </div>
       </div>
     </section>

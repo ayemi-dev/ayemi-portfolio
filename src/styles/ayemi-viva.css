@@ -461,9 +461,9 @@
 [data-captura='og'] .viva-panel-barras,
 [data-captura='og'] .viva-entradilla,
 /* En og cabe un paso de la ruta con su ilustración, no cuatro. */
-[data-captura='og'] .viva-pasos > li:nth-child(n + 2),
-[data-captura='4x5'] .viva-pasos > li:nth-child(n + 2),
-[data-captura='1x1'] .viva-pasos > li:nth-child(n + 2),
+[data-captura='og'] .viva-pasos > li:nth-of-type(n + 2),
+[data-captura='4x5'] .viva-pasos > li:nth-of-type(n + 2),
+[data-captura='1x1'] .viva-pasos > li:nth-of-type(n + 2),
 /* En los formatos cuadrados, Sin cajas negras es su argumento y su botón;
    los principios no caben enteros y una tarjeta cortada no se publica. */
 [data-captura='4x5'] .viva-principios,

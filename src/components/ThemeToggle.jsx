@@ -38,7 +38,7 @@ export const ThemeToggle = () => {
     <button
       type="button"
       onClick={alternar}
-      className="ay-toque inline-flex h-10 w-10 items-center justify-center rounded-md border border-borde bg-superficie text-texto-suave transition-colors duration-rapida ease-estandar hover:border-borde-fuerte hover:text-texto"
+      className="ay-toque inline-flex h-10 w-10 items-center justify-center rounded-completo border border-transparent bg-transparent text-texto-suave transition-colors duration-rapida ease-estandar hover:border-borde-fuerte hover:text-texto"
       /* La etiqueta genérica es la que se anuncia; el destino concreto lo
          aportan los dos textos de abajo, conmutados por CSS. */
       aria-label={t('controles.tema')}

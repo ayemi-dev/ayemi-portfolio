@@ -26,6 +26,14 @@ export const es = {
     pista: 'Mueve el puntero sobre el circuito o haz clic para enviar un pulso.',
   },
 
+  // Propuesta 4.0 · Manifiesto: IA con criterio dicho en una frase (§1.12).
+  manifiesto: {
+    etiqueta: 'CON IA, CON CRITERIO',
+    frase:
+      'Usamos agentes de IA donde aceleran y personas donde se decide. Así nos movemos rápido sin dejar nada a la suerte: cada decisión queda escrita y la puedes revisar.',
+    resaltes: ['donde aceleran', 'donde se decide', 'la puedes revisar'],
+  },
+
   enrutador: {
     etiqueta: 'Cuéntale tu idea a Emi',
     ejemplos: [
@@ -143,7 +151,7 @@ export const es = {
     acento: 'Un solo método',
     tituloDespues: '.',
     entradilla:
-      'Si tu idea cruza más de una, no se cotiza por separado: se resuelve como un solo sistema. Elige una línea y mírala funcionar.',
+      'Si tu idea cruza más de una, no se cotiza por separado: se resuelve como un solo sistema. Aquí están las cuatro, funcionando.',
     tabs: 'Líneas de servicio',
     demoEjemplo: 'Demostración con datos de ejemplo',
     verPcb: 'Ver el servicio de diseño de placas',
@@ -169,6 +177,8 @@ export const es = {
       destino: 'Facturación',
       sincronizados: 'pedidos sincronizados',
       reintentos: 'reintentos',
+      pedido: 'Pedido',
+      factura: 'Factura',
     },
     placa: {
       vistas: { perspectiva: 'Perspectiva', superior: 'Cara superior', inferior: 'Cara inferior' },
@@ -224,12 +234,12 @@ export const es = {
     aviso: 'Modo planos activo: cada bloque muestra su registro, la norma que lo justifica y quién lo decidió.',
     notas: {
       portada:
-        'Registro expresivo · El Campo, patrón generativo (§3.11, 3.0) · Propuso: agente Claude · Decide: Dirección (pendiente)',
+        'Registro expresivo · Luz y materia: aurora, cristal y El Campo (4.0) · Propuso: agente Claude · Decide: Dirección (pendiente)',
       enrutador:
         'Registro funcional · Clasificación por palabras clave, sin modelo de IA (§5.7, 3.0) · Archivo: src/viva/enrutar.js',
       emi: 'Emi vivo: mirada, parpadeo y respiración (§4.9, 3.0) · Ocho expresiones sin cambios (§4.4)',
       ruta: 'La Traza: un solo hilo de arriba abajo (§2.3 bis, 3.0) · Antes: Método + Valores + Entrega, tres secciones con el mismo mensaje',
-      banco: 'Interacción que enseña algo (§5.7, 3.0) · Datos de ejemplo rotulados · Placas: renders reales del Laboratorio',
+      banco: 'Rejilla bento de cristal, la luz sigue al puntero (4.0) · Datos de ejemplo rotulados · Placas: renders reales del Laboratorio',
       proyectos: 'Casos publicados desde contenido/proyectos/*.json · Solo fichas con estado «publicado»',
       vista: 'Transparencia (§1.4) · IA con criterio (§1.12, 3.0)',
       cierre: 'Claim (§1.11) · Cobre: la salida del circuito (§3.2, 3.0)',
@@ -253,6 +263,13 @@ export const en = {
       'Software, electronic boards and what connects them. We build it with method and hand it over documented, tested and in your name.',
     campoAlt: 'A field of circuit traces carrying pulses of current. It responds to the pointer.',
     pista: 'Move the pointer over the circuit or click to send a pulse.',
+  },
+
+  manifiesto: {
+    etiqueta: 'AI, WITH JUDGMENT',
+    frase:
+      'We use AI agents where they speed things up and people where decisions are made. That is how we move fast without leaving anything to chance: every decision is written down and you can review it.',
+    resaltes: ['where they speed things up', 'where decisions are made', 'you can review it'],
   },
 
   enrutador: {
@@ -372,7 +389,7 @@ export const en = {
     acento: 'One method',
     tituloDespues: '.',
     entradilla:
-      "If your idea spans more than one, it isn't quoted separately: it's solved as a single system. Pick a line and watch it work.",
+      "If your idea spans more than one, it isn't quoted separately: it's solved as a single system. Here are all four, working.",
     tabs: 'Service lines',
     demoEjemplo: 'Demo with sample data',
     verPcb: 'See the board design service',
@@ -398,6 +415,8 @@ export const en = {
       destino: 'Invoicing',
       sincronizados: 'orders synced',
       reintentos: 'retries',
+      pedido: 'Order',
+      factura: 'Invoice',
     },
     placa: {
       vistas: { perspectiva: 'Perspective', superior: 'Top side', inferior: 'Bottom side' },
@@ -453,12 +472,12 @@ export const en = {
     aviso: 'Blueprint mode on: each block shows its register, the rule behind it and who decided it.',
     notas: {
       portada:
-        'Expressive register · The Field, generative pattern (§3.11, 3.0) · Proposed by: Claude agent · Decision: Brand direction (pending)',
+        'Expressive register · Light and matter: aurora, glass and The Field (4.0) · Proposed by: Claude agent · Decision: Brand direction (pending)',
       enrutador:
         'Functional register · Keyword classification, no AI model (§5.7, 3.0) · File: src/viva/enrutar.js',
       emi: 'Living Emi: gaze, blink and breathing (§4.9, 3.0) · Same eight expressions (§4.4)',
       ruta: 'The Trace: one thread from top to bottom (§2.3 bis, 3.0) · Before: Method + Values + Handover, three sections, one message',
-      banco: 'Interaction that teaches something (§5.7, 3.0) · Sample data labeled · Boards: real Laboratory renders',
+      banco: 'Glass bento grid, light follows the pointer (4.0) · Sample data labeled · Boards: real Laboratory renders',
       proyectos: 'Cases published from contenido/proyectos/*.json · Only cards marked "published"',
       vista: 'Transparency (§1.4) · AI with judgment (§1.12, 3.0)',
       cierre: 'Claim (§1.11) · Copper: the output of the circuit (§3.2, 3.0)',

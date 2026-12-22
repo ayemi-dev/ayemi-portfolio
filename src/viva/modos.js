@@ -77,4 +77,4 @@ export function useCaptura() {
 
 /** true en modo captura: el movimiento se congela en su fotograma de referencia. */
 export const enCaptura = () =>
-  typeof window !== 'undefined' && Boolean(leerCaptura());
+  typeof window !== 'undefined' && Boolean(window.location) && Boolean(leerCaptura());

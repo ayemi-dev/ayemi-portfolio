@@ -30,10 +30,13 @@ import { Link } from 'react-router-dom';
  * NORMA (§5.3). Una sola acción principal por vista: un único botón primario.
  */
 
+/* Propuesta 4.0 (Luz y materia, §5.3): el primario es luz encendida
+   (resplandor y destello al pasar) y el secundario es cristal. Los dos van en
+   píldora. El texto del primario sigue en --ay-sobre-acento (9.12:1). */
+const LUZ = new Set(['primario', 'secundario']);
 const VARIANTES = {
-  primario: 'bg-acento text-sobre-acento hover:bg-acento-hover active:bg-acento-activo',
-  secundario:
-    'bg-transparent text-texto border border-borde-fuerte hover:border-texto-tenue active:bg-superficie',
+  primario: 'luz-boton luz-boton-primario',
+  secundario: 'luz-boton luz-boton-secundario',
   terciario:
     'bg-transparent text-acento hover:text-acento-hover active:text-acento-activo',
   destructivo: 'bg-rojo-500 text-grafito-950 hover:opacity-90 active:opacity-80',
@@ -69,8 +72,9 @@ export const Boton = ({
   const clases = [
     'inline-flex items-center justify-center gap-2',
     'font-sans font-bold whitespace-nowrap',
-    'rounded-md', // §5.2 · 6 px, valor por defecto de botones y campos
-    'transition-colors duration-rapida ease-estandar', // §3.13
+    LUZ.has(variante)
+      ? '' // el radio y las transiciones los pone .luz-boton
+      : 'rounded-md transition-colors duration-rapida ease-estandar', // §5.2 · §3.13
     'cursor-pointer no-underline',
     VARIANTES[variante] ?? VARIANTES.secundario,
     TAMANOS[tamano] ?? TAMANOS.medio,

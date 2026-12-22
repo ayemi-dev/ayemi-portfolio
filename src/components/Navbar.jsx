@@ -16,8 +16,8 @@ import { conmutarPlanos, usePlanos } from '../viva/modos';
  * §2.4 · Versión principal del logotipo. La tinta y el acento los resuelve el
  * rol del logotipo, que cambia con el tema (§2.12).
  *
- * NORMA (§2.15, n.º 6). Sin sombras, biseles, 3D ni resplandor. La versión
- * anterior aplicaba un `drop-shadow` de brillo blanco al logotipo; se retiró.
+ * NORMA (§2.15, n.º 6). Sin sombras, biseles, 3D ni resplandor EN EL LOGOTIPO.
+ * La 4.0 da cristal a la cabecera, pero el logotipo sigue plano.
  *
  * NORMA (§2.10). Área de protección de 4 X. Con el logotipo a 26 px de altura
  * de caja, X mide 4.58 px y la reserva son 18.3 px: el relleno del contenedor
@@ -78,11 +78,11 @@ export const Navbar = () => {
   }));
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-borde bg-lienzo/85 backdrop-blur-md">
-      <div
-        className="mx-auto flex h-16 max-w-2xl items-center justify-between gap-6"
-        style={{ paddingInline: 'var(--ay-margen)' }}
-      >
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
+      {/* Propuesta 4.0 · Cabecera flotante de cristal (§5.9). Se afirma al
+          bajar (data-desplazado) y lleva el hilo de avance de lectura. */}
+      <div className="luz-avance" aria-hidden="true" />
+      <div className="luz-cabecera luz-cristal mx-auto flex h-14 max-w-2xl items-center justify-between gap-6 rounded-completo pl-5 pr-2">
         {/* ── Logotipo ─────────────────────────────────────────────────────── */}
         <Link
           to="/"
@@ -104,11 +104,8 @@ export const Navbar = () => {
                   to={destino}
                   aria-current={activo ? 'page' : undefined}
                   className={[
-                    'rounded-md px-3 py-2 text-cuerpo-s',
-                    'transition-colors duration-rapida ease-estandar',
-                    activo
-                      ? 'text-acento'
-                      : 'text-texto-suave hover:text-texto',
+                    'luz-enlace mx-3 py-1 text-cuerpo-s',
+                    activo ? 'text-texto' : 'text-texto-suave hover:text-texto',
                   ].join(' ')}
                 >
                   {texto}
@@ -126,10 +123,10 @@ export const Navbar = () => {
             aria-pressed={planos}
             aria-label={planos ? t('viva.planos.desactivar') : t('viva.planos.activar')}
             title={t('viva.planos.conmutar')}
-            className={`ay-toque inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors duration-rapida ease-estandar ${
+            className={`ay-toque inline-flex h-10 w-10 items-center justify-center rounded-completo border transition-colors duration-rapida ease-estandar ${
               planos
-                ? 'border-acento bg-superficie text-acento'
-                : 'border-borde bg-superficie text-texto-suave hover:border-borde-fuerte hover:text-texto'
+                ? 'border-acento bg-transparent text-acento'
+                : 'border-transparent bg-transparent text-texto-suave hover:border-borde-fuerte hover:text-texto'
             }`}
           >
             <span className="viva-planos-icono" aria-hidden="true" />
@@ -140,7 +137,7 @@ export const Navbar = () => {
           <button
             type="button"
             onClick={() => setMenuAbierto(true)}
-            className="ay-toque inline-flex h-10 w-10 items-center justify-center rounded-md border border-borde bg-superficie text-texto-suave transition-colors duration-rapida ease-estandar hover:border-borde-fuerte hover:text-texto lg:hidden"
+            className="ay-toque inline-flex h-10 w-10 items-center justify-center rounded-completo border border-transparent text-texto-suave transition-colors duration-rapida ease-estandar hover:border-borde-fuerte hover:text-texto lg:hidden"
             aria-label={t('controles.abrirMenu')}
             aria-expanded={menuAbierto}
           >

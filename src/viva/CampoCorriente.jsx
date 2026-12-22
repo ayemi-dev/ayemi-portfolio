@@ -299,6 +299,7 @@ export const CampoCorriente = ({ semilla = 2026, className = '', alt }) => {
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
 
     let io;
+    let espera;
     if (!quieto) {
       const zona = canvas.parentElement;
       zona.addEventListener('pointermove', alMover);
@@ -312,10 +313,13 @@ export const CampoCorriente = ({ semilla = 2026, className = '', alt }) => {
           cuadro = requestAnimationFrame(tic);
         }
       });
-      io.observe(canvas);
+      // Arranca después de la carga: el primer fotograma ya está pintado y
+      // así la animación no compite con la hidratación (TBT en móvil).
+      espera = setTimeout(() => io.observe(canvas), 1500);
     }
 
     return () => {
+      clearTimeout(espera);
       cancelAnimationFrame(cuadro);
       ro.disconnect();
       mo.disconnect();

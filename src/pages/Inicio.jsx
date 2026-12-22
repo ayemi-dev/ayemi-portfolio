@@ -12,10 +12,14 @@ import { RutaMetodo } from '../viva/RutaMetodo';
 import { SinCajasNegras, CierreLlave } from '../viva/VistaYCierre';
 import { Traza } from '../viva/Traza';
 import { useCaptura } from '../viva/modos';
+import { Manifiesto } from '../luz/Manifiesto';
 
 /**
  * Inicio · la landing
  * Propuesta de edición 3.0 del manual, «Identidad viva» (rama identidad-viva)
+ *
+ * Propuesta 4.0 «Luz y materia» (rama identidad-luz): cristal, luz y metal
+ * sobre la misma narrativa; entre la portada y las líneas entra el Manifiesto.
  *
  * NARRATIVA: un circuito. Entra una idea, recorre la fábrica y sale como algo
  * que es tuyo. La Traza une las paradas en este orden:
@@ -81,6 +85,7 @@ export const Inicio = () => {
     <div ref={contenedor} className="relative">
       <Traza contenedor={contenedor} />
       <PortadaViva />
+      <Manifiesto />
       <BancoLineas />
       <RutaMetodo />
       <div data-nodo data-plano={t('viva.planos.notas.proyectos')}>

@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { PLACAS } from '../config/placas';
 import { RUTA_PCB } from '../config/secciones';
-import { IconoFlechaDerecha } from '../components/marca/Iconos';
+import { IconoComprobacion, IconoFlechaDerecha } from '../components/marca/Iconos';
 import { LINEAS } from './enrutar';
 import { ICONO_LINEA } from './lineasIconos';
 import { enCaptura } from './modos';
@@ -11,8 +11,8 @@ import { enCaptura } from './modos';
 /**
  * Qué construimos · banco de pruebas (propuesta 3.0, §5.7)
  *
- * Cuatro líneas en pestañas (patrón ARIA tabs, flechas para moverse). Cada
- * una se demuestra funcionando:
+ * Propuesta 4.0: las cuatro líneas en una rejilla bento de cristal, todas a
+ * la vista (antes eran pestañas). Cada una se demuestra funcionando:
  *   Plataformas ..... un panel con cifras que se actualizan
  *   Automatización .. un registro de ejecuciones con la hora real
  *   Integraciones ... pedidos que viajan de la tienda a facturación
@@ -27,22 +27,45 @@ const quieto = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
   enCaptura();
 
-/** Llama a `fn` cada `ms` mientras el componente vive, salvo movimiento reducido. */
-function useCada(ms, fn) {
+const sinCambios = () => () => {};
+/** true si puede haber movimiento. En el servidor y al hidratar vale false,
+    así el HTML prerenderizado y la primera pintura del cliente coinciden. */
+const useMovimiento = () => useSyncExternalStore(sinCambios, () => !quieto(), () => false);
+/** true solo en el cliente ya hidratado: la hora real no existe al prerenderizar. */
+const useEnCliente = () => useSyncExternalStore(sinCambios, () => true, () => false);
+
+/** Llama a `fn` cada `ms` mientras `activo`, salvo movimiento reducido. */
+function useCada(ms, fn, activo) {
   const ref = useRef(fn);
   useEffect(() => {
     ref.current = fn;
   });
   useEffect(() => {
-    if (quieto()) return undefined;
+    if (!activo || quieto()) return undefined;
     const id = setInterval(() => ref.current(), ms);
     return () => clearInterval(id);
-  }, [ms]);
+  }, [ms, activo]);
 }
 
-const DemoPanel = ({ t }) => {
+/** true mientras el elemento está en pantalla. Las demos solo se mueven si
+    alguien las ve: cuatro relojes a la vez cuestan en móvil. */
+function useEnPantalla(ref) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+  return visible;
+}
+
+const DemoPanel = ({ t, activo }) => {
   const [datos, setDatos] = useState({ piezas: 1284, pedidos: 37, bajo: 3, hace: 0 });
-  useCada(1000, () =>
+  useCada(
+    1000,
+    () =>
     setDatos((d) => {
       const nuevo = d.hace >= 4;
       return {
@@ -51,7 +74,8 @@ const DemoPanel = ({ t }) => {
         bajo: d.bajo,
         hace: nuevo ? 0 : d.hace + 1,
       };
-    })
+    }),
+    activo
   );
   const barras = [62, 80, 45, 90, 70, 55, 84];
   return (
@@ -70,11 +94,11 @@ const DemoPanel = ({ t }) => {
         ].map(([k, v, c]) => (
           <div key={k} className="rounded-lg border border-borde bg-lienzo p-4">
             <dt className="text-micro text-texto-suave">{t(`viva.banco.panel.${k}`)}</dt>
-            <dd className={`mt-1 font-mono text-titulo-2 ${c}`}>{v}</dd>
+            <dd className={`mt-1 font-mono text-titulo-3 font-bold sm:text-titulo-2 ${c}`}>{v}</dd>
           </div>
         ))}
       </dl>
-      <div className="viva-panel-barras mt-6 flex h-28 items-end gap-2" aria-hidden="true">
+      <div className="viva-panel-barras mt-6 flex h-40 items-end gap-2" aria-hidden="true">
         {barras.map((b, i) => (
           <span
             key={i}
@@ -90,17 +114,21 @@ const DemoPanel = ({ t }) => {
 const hora = (d) =>
   d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 
-const DemoRegistro = ({ t }) => {
+const DemoRegistro = ({ t, activo }) => {
   const tareas = t('viva.banco.registro.tareas');
   const [filas, setFilas] = useState(() => {
     const ahora = Date.now();
     return [3, 2, 1, 0].map((i) => ({ id: i, t: new Date(ahora - (4 - i) * 9000), tarea: i % tareas.length }));
   });
-  useCada(2400, () =>
-    setFilas((f) => {
-      const id = f[f.length - 1].id + 1;
-      return [...f.slice(-5), { id, t: new Date(), tarea: id % tareas.length }];
-    })
+  const enCliente = useEnCliente();
+  useCada(
+    2400,
+    () =>
+      setFilas((f) => {
+        const id = f[f.length - 1].id + 1;
+        return [...f.slice(-5), { id, t: new Date(), tarea: id % tareas.length }];
+      }),
+    activo
   );
   return (
     <div className="viva-demo">
@@ -108,9 +136,11 @@ const DemoRegistro = ({ t }) => {
       <ul className="mt-6 flex flex-col gap-2 font-mono text-cuerpo-s" aria-live="off">
         {filas.map((f) => (
           <li key={f.id} className="viva-fila flex items-center gap-4 rounded-md border border-borde bg-lienzo px-4 py-2">
-            <span className="text-texto-suave">{hora(f.t)}</span>
+            <span className="text-texto-suave">{enCliente ? hora(f.t) : '--:--:--'}</span>
             <span className="flex-1 truncate">{tareas[f.tarea]}</span>
-            <span className="text-exito">✓ {t('viva.banco.registro.ok')}</span>
+            <span className="inline-flex items-center gap-1 text-exito">
+              <IconoComprobacion tamano={16} /> {t('viva.banco.registro.ok')}
+            </span>
           </li>
         ))}
       </ul>
@@ -118,9 +148,10 @@ const DemoRegistro = ({ t }) => {
   );
 };
 
-const DemoIntegracion = ({ t }) => {
+const DemoIntegracion = ({ t, activo }) => {
   const [n, setN] = useState(412);
-  useCada(1400, () => setN((x) => x + 1));
+  const mueve = useMovimiento();
+  useCada(1400, () => setN((x) => x + 1), activo);
   return (
     <div className="viva-demo">
       <svg viewBox="0 0 480 180" className="h-auto w-full" aria-hidden="true">
@@ -129,7 +160,7 @@ const DemoIntegracion = ({ t }) => {
         <text x="78" y="96" textAnchor="middle" className="viva-il-texto">{t('viva.banco.integracion.origen')}</text>
         <text x="402" y="96" textAnchor="middle" className="viva-il-texto">{t('viva.banco.integracion.destino')}</text>
         <path id="viva-via" d="M 148 90 L 200 90 L 228 62 L 252 62 L 280 90 L 332 90" className="viva-il-traza" />
-        {!quieto() &&
+        {mueve && activo &&
           [0, 0.47, 0.94].map((retraso) => (
             <circle key={retraso} r="5" className="viva-il-paquete">
               <animateMotion dur="1.4s" repeatCount="indefinite" begin={`${retraso}s`}>
@@ -148,6 +179,22 @@ const DemoIntegracion = ({ t }) => {
           <dd className="mt-1 font-mono text-titulo-2">2</dd>
         </div>
       </dl>
+      {/* Los últimos pedidos que cruzaron: cada uno con su factura. */}
+      <ul className="mt-4 flex flex-col gap-2 font-mono text-cuerpo-s" aria-live="off">
+        {[0, 1, 2].map((k) => (
+          <li
+            key={n - k}
+            className="viva-fila flex items-center justify-between gap-4 rounded-md border border-borde bg-lienzo px-4 py-2"
+          >
+            <span className="text-texto-suave">
+              {t('viva.banco.integracion.pedido')} #{1040 + n - k}
+            </span>
+            <span className="text-acento">
+              {t('viva.banco.integracion.factura')} F-{2200 + n - k}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };
@@ -183,7 +230,7 @@ const DemoPlaca = ({ t }) => {
           height={alto}
           alt={`${t('viva.banco.placa.render')}: ${NOMBRE_PLACA[p.slug]} por Ayemi, ${p.micro}, ${t(`viva.banco.placa.vistas.${vista}`)}`}
           loading="lazy"
-          className="h-auto w-full"
+          className="mx-auto h-auto max-h-80 w-auto max-w-full object-contain"
         />
         <figcaption className="absolute left-0 top-0 rounded-md bg-lienzo px-2 py-1 font-mono text-etiqueta uppercase text-materia">
           {t('viva.banco.placa.render')}
@@ -207,15 +254,15 @@ const DemoPlaca = ({ t }) => {
       <dl className="mt-4 grid grid-cols-3 gap-4 font-mono">
         <div>
           <dt className="text-micro text-texto-suave">{t('viva.banco.placa.componentes')}</dt>
-          <dd className="text-titulo-3 text-materia">{p.ficha.componentes}</dd>
+          <dd className="text-titulo-3 font-bold text-materia">{p.ficha.componentes}</dd>
         </div>
         <div>
           <dt className="text-micro text-texto-suave">{t('viva.banco.placa.vias')}</dt>
-          <dd className="text-titulo-3 text-materia">{p.ficha.vias}</dd>
+          <dd className="text-titulo-3 font-bold text-materia">{p.ficha.vias}</dd>
         </div>
         <div>
           <dt className="text-micro text-texto-suave">{t('viva.banco.placa.reglas')}</dt>
-          <dd className="text-titulo-3 text-exito">0 · 0</dd>
+          <dd className="text-titulo-3 font-bold text-exito">0 · 0</dd>
         </div>
       </dl>
       <p className="mt-2 text-micro text-texto-suave">
@@ -232,124 +279,91 @@ const DEMOS = {
   hardware: DemoPlaca,
 };
 
+/** Una tarjeta de línea: su demo solo se mueve mientras está en pantalla. */
+const TarjetaLinea = ({ linea, t }) => {
+  const ref = useRef(null);
+  const activo = useEnPantalla(ref);
+  const Icono = ICONO_LINEA[linea];
+  const Demo = DEMOS[linea];
+  const materia = linea === 'hardware';
+  return (
+    <article
+      ref={ref}
+      id={`demo-${linea}`}
+      data-foco=""
+      data-materia={materia ? '' : undefined}
+      className="luz-tarjeta flex flex-col p-6 sm:p-8"
+      aria-labelledby={`linea-${linea}`}
+    >
+      <header className="flex items-start gap-4">
+        <span className="luz-icono shrink-0" data-materia={materia ? '' : undefined}>
+          <Icono tamano={32} className={materia ? 'text-materia' : 'text-acento'} />
+        </span>
+        <div>
+          <h3 id={`linea-${linea}`} className="text-titulo-3">
+            <span className="text-texto-suave">Ayemi </span>
+            {t(`viva.lineas.${linea}.nombre`)}
+          </h3>
+          <p className="luz-linea-descripcion mt-1 text-cuerpo-s text-texto-suave">{t(`viva.lineas.${linea}.descripcion`)}</p>
+        </div>
+      </header>
+
+      <div className="mt-8 flex-1">
+        <Demo t={t} activo={activo} />
+      </div>
+
+      <footer className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-borde pt-4">
+        <ul className="flex flex-wrap gap-2" aria-label={t('viva.enrutador.recibesLabel')}>
+          {t(`viva.lineas.${linea}.entregables`).map((e) => (
+            <li key={e} className="luz-pildora px-3 py-1 font-mono text-micro text-texto-suave">
+              {e}
+            </li>
+          ))}
+        </ul>
+        {materia ? (
+          <Link
+            to={RUTA_PCB}
+            className="luz-enlace inline-flex items-center gap-1 text-cuerpo-s font-bold text-acento hover:text-acento-hover"
+          >
+            {t('viva.banco.verPcb')} <IconoFlechaDerecha tamano={16} />
+          </Link>
+        ) : (
+          <p className="font-mono text-micro text-texto-suave">{t('viva.banco.demoEjemplo')}</p>
+        )}
+      </footer>
+    </article>
+  );
+};
+
 export const BancoLineas = () => {
   const { t } = useTranslation();
-  const [activa, setActiva] = useState('plataformas');
-  const pestanas = useRef({});
-  const Demo = DEMOS[activa];
-
-  const alTeclear = (e) => {
-    const i = LINEAS.indexOf(activa);
-    const destino =
-      e.key === 'ArrowRight' || e.key === 'ArrowDown'
-        ? LINEAS[(i + 1) % LINEAS.length]
-        : e.key === 'ArrowLeft' || e.key === 'ArrowUp'
-          ? LINEAS[(i + LINEAS.length - 1) % LINEAS.length]
-          : e.key === 'Home'
-            ? LINEAS[0]
-            : e.key === 'End'
-              ? LINEAS[LINEAS.length - 1]
-              : null;
-    if (!destino) return;
-    e.preventDefault();
-    setActiva(destino);
-    pestanas.current[destino]?.focus();
-  };
 
   return (
     <section
       id="que-construimos"
       data-registro="expresivo"
       data-plano={t('viva.planos.notas.banco')}
-      className="scroll-mt-16 bg-lienzo-alterno"
+      className="relative isolate scroll-mt-16"
       style={{ paddingBlock: 'var(--ay-esp-24)' }}
       aria-labelledby="que-construimos-titulo"
     >
       <div className="mx-auto max-w-2xl" style={{ paddingInline: 'var(--ay-margen)' }}>
         <header className="max-w-lectura" data-nodo>
           <p className="font-mono text-etiqueta uppercase text-acento">{t('viva.banco.etiqueta')}</p>
-          <h2 id="que-construimos-titulo" className="mt-4 text-titulo-1 md:text-display-l">
-            {t('viva.banco.titulo')}
-            <span className="text-acento">{t('viva.banco.acento')}</span>
+          <h2 id="que-construimos-titulo" className="mt-4 text-titulo-1 md:text-display-xl">
+            <span className="luz-texto-plata">{t('viva.banco.titulo')}</span>
+            <span className="luz-texto-luz">{t('viva.banco.acento')}</span>
             {t('viva.banco.tituloDespues')}
           </h2>
-          <p className="viva-entradilla mt-4 text-cuerpo-l text-texto-suave">{t('viva.banco.entradilla')}</p>
+          <p className="viva-entradilla mt-6 text-cuerpo-l text-texto-suave">{t('viva.banco.entradilla')}</p>
         </header>
 
-        <div className="viva-rejilla-captura mt-16 grid gap-8 lg:grid-cols-12">
-          <div
-            data-captura-oculto=""
-            role="tablist"
-            aria-label={t('viva.banco.tabs')}
-            aria-orientation="vertical"
-            className="flex flex-col gap-2 lg:col-span-5"
-            onKeyDown={alTeclear}
-          >
-            {LINEAS.map((linea) => {
-              const Icono = ICONO_LINEA[linea];
-              const sel = linea === activa;
-              return (
-                <button
-                  key={linea}
-                  ref={(el) => {
-                    pestanas.current[linea] = el;
-                  }}
-                  role="tab"
-                  id={`linea-${linea}`}
-                  aria-selected={sel}
-                  aria-controls={`demo-${linea}`}
-                  tabIndex={sel ? 0 : -1}
-                  type="button"
-                  onClick={() => setActiva(linea)}
-                  className={`viva-linea group flex gap-4 rounded-xl border p-6 text-left transition-colors duration-media ease-estandar ${
-                    sel ? 'border-acento bg-superficie' : 'border-borde hover:border-borde-fuerte'
-                  }`}
-                >
-                  <Icono
-                    tamano={32}
-                    className={`mt-1 shrink-0 ${linea === 'hardware' ? 'text-materia' : 'text-acento'}`}
-                  />
-                  <span>
-                    <span className="block text-titulo-4">
-                      <span className="text-texto-suave">Ayemi </span>
-                      {t(`viva.lineas.${linea}.nombre`)}
-                    </span>
-                    <span className={`mt-1 block text-cuerpo-s text-texto-suave ${sel ? '' : 'line-clamp-2'}`}>
-                      {t(`viva.lineas.${linea}.descripcion`)}
-                    </span>
-                    {sel && (
-                      <span className="mt-3 block font-mono text-micro text-texto-suave">
-                        {t(`viva.lineas.${linea}.entregables`).join(' · ')}
-                      </span>
-                    )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div
-            role="tabpanel"
-            id={`demo-${activa}`}
-            aria-labelledby={`linea-${activa}`}
-            tabIndex={0}
-            className="rounded-xl border border-borde bg-superficie p-6 lg:col-span-7"
-          >
-            <Demo t={t} key={activa} />
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-borde pt-4">
-              <p className="font-mono text-micro text-texto-suave">
-                {activa === 'hardware' ? t('viva.banco.placa.render') : t('viva.banco.demoEjemplo')}
-              </p>
-              {activa === 'hardware' && (
-                <Link
-                  to={RUTA_PCB}
-                  className="inline-flex items-center gap-1 text-cuerpo-s font-bold text-acento hover:text-acento-hover"
-                >
-                  {t('viva.banco.verPcb')} <IconoFlechaDerecha tamano={16} />
-                </Link>
-              )}
-            </div>
-          </div>
+        {/* Propuesta 4.0 · Rejilla bento: las cuatro líneas a la vista, cada
+            una en su tarjeta de cristal con la demo funcionando dentro. */}
+        <div className="viva-rejilla-captura luz-bento mt-16">
+          {LINEAS.map((linea) => (
+            <TarjetaLinea key={linea} linea={linea} t={t} />
+          ))}
         </div>
       </div>
     </section>

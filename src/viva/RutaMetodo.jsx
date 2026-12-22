@@ -65,10 +65,12 @@ const Ilustracion = ({ paso, t }) => {
               <circle cx="44" cy="0" r="7" className="viva-il-nodo" />
               {fila < 3 && <line x1="44" y1="8" x2="44" y2="44" className="viva-il-traza" />}
               {pruebas.map((p, i) => (
-                <g key={p} transform={`translate(${80 + i * 92} -12)`}>
-                  <rect width="80" height="24" rx="12" className={fila < 3 ? 'viva-il-ok' : 'viva-il-pendiente'} />
-                  <text x="40" y="16" textAnchor="middle" className="viva-il-texto-chico">
-                    {fila < 3 ? `✓ ${p}` : p}
+                <g key={p} transform={`translate(${76 + i * 94} -12)`}>
+                  <rect width="88" height="24" rx="12" className={fila < 3 ? 'viva-il-ok' : 'viva-il-pendiente'} />
+                  {/* La marca se dibuja: «✓» no está en JetBrains Mono. */}
+                  {fila < 3 && <path d="M 8 12 L 10.5 14.5 L 15 9" className="viva-il-marca" />}
+                  <text x={fila < 3 ? 51 : 44} y="16" textAnchor="middle" className="viva-il-texto-chico">
+                    {p}
                   </text>
                 </g>
               ))}
@@ -83,9 +85,10 @@ const Ilustracion = ({ paso, t }) => {
           <circle cx="96" cy="140" r="12" className="viva-il-llave-hueco" />
           <path d="M 132 140 L 300 140 M 260 140 L 260 168 M 288 140 L 288 160" className="viva-il-llave-tallo" />
           {llaves.map((l, i) => (
-            <text key={l} x="170" y={44 + i * 20} className="viva-il-texto">
-              ✓ {l}
-            </text>
+            <g key={l}>
+              <path d={`M 170 ${39 + i * 20} L 173 ${42 + i * 20} L 178 ${36 + i * 20}`} className="viva-il-marca" />
+              <text x="184" y={44 + i * 20} className="viva-il-texto">{l}</text>
+            </g>
           ))}
           <text x="170" y="224" className="viva-il-materia-texto">{t('viva.ruta.aTuNombre')}</text>
         </g>
@@ -125,16 +128,21 @@ export const RutaMetodo = () => {
       <div className="mx-auto max-w-2xl" style={{ paddingInline: 'var(--ay-margen)' }}>
         <header className="max-w-lectura" data-nodo>
           <p className="font-mono text-etiqueta uppercase text-acento">{t('viva.ruta.etiqueta')}</p>
-          <h2 id="como-trabajamos-titulo" className="mt-4 text-titulo-1 md:text-display-l">
-            {t('viva.ruta.titulo')}
-            <span className="text-acento">{t('viva.ruta.acento')}</span>
+          <h2 id="como-trabajamos-titulo" className="mt-4 text-titulo-1 md:text-display-xl">
+            <span className="luz-texto-plata">{t('viva.ruta.titulo')}</span>
+            <span className="luz-texto-luz">{t('viva.ruta.acento')}</span>
             {t('viva.ruta.tituloDespues')}
           </h2>
-          <p className="viva-entradilla mt-4 text-cuerpo-l text-texto-suave">{t('viva.ruta.entradilla')}</p>
+          <p className="viva-entradilla mt-6 text-cuerpo-l text-texto-suave">{t('viva.ruta.entradilla')}</p>
         </header>
 
         <div className="viva-rejilla-captura mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <ol className="viva-pasos flex flex-col gap-6 lg:col-span-6">
+          {/* Propuesta 4.0 · el riel de luz se llena hasta el paso en curso. */}
+          <ol
+            className="viva-pasos relative flex flex-col gap-6 pl-8 lg:col-span-6"
+            style={{ '--avance': (activo + 1) / pasos.length }}
+          >
+            <span className="luz-riel" aria-hidden="true" />
             {pasos.map((paso, i) => (
               <li
                 key={paso.titulo}
@@ -145,11 +153,11 @@ export const RutaMetodo = () => {
                 tabIndex={0}
                 onFocus={() => setActivo(i)}
                 onMouseEnter={() => setActivo(i)}
-                className={`viva-paso rounded-xl border p-6 transition-colors duration-media ease-estandar ${
-                  activo === i ? 'viva-paso-activo border-acento bg-superficie' : 'border-borde'
-                }`}
+                data-foco=""
+                data-encendida={activo === i ? '' : undefined}
+                className="viva-paso luz-tarjeta p-6 sm:p-8"
               >
-                <p className="font-mono text-etiqueta text-acento">0{i + 1}</p>
+                <p className="luz-numero text-titulo-1" aria-hidden="true">0{i + 1}</p>
                 <h3 className="mt-2 text-titulo-3">{paso.titulo}</h3>
                 <p data-captura-oculto="" className="mt-2 text-cuerpo text-texto-suave">{paso.texto}</p>
                 <p className={`mt-4 border-t border-borde pt-4 font-mono text-micro ${i === 3 ? 'text-materia' : 'text-texto-suave'}`}>
@@ -159,7 +167,7 @@ export const RutaMetodo = () => {
             ))}
           </ol>
           <div className="hidden lg:col-span-6 lg:block">
-            <figure className="sticky top-24 rounded-xl border border-borde bg-lienzo-alterno p-8">
+            <figure className="luz-tarjeta sticky top-24 p-8" data-foco="">
               <Ilustracion paso={activo} t={t} />
               <figcaption className="mt-4 font-mono text-micro text-texto-tenue">
                 {t('viva.ruta.ilustrativo')} 0{activo + 1} · {pasos[activo].deja}

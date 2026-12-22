@@ -1,0 +1,917 @@
+/* ==========================================================================
+   AYEMI · Luz y materia (propuesta de edición 4.0)
+   --------------------------------------------------------------------------
+   La 2.2 decía «el sistema es plano». La 4.0 lo deja plano donde importa
+   (el logotipo, los documentos, los formularios por dentro) y le da a la
+   interfaz tres materiales:
+
+     Luz ...... el cian como luz: resplandor, foco que sigue al puntero,
+                bordes que se encienden, texto con degradado de luz
+     Cristal .. superficies translúcidas con desenfoque y un filo de luz
+     Materia .. el cobre como metal: la entrega, la llave, «Es tuyo»
+
+   Todo sale de tokens (--ay-cristal-*, --ay-resplandor-*, --ay-elevacion-*,
+   --ay-degradado-*), generados por gen_tokens.py del manual. Aquí no hay
+   ni un color literal salvo el blanco puro de los destellos.
+
+   Movimiento: curva --ay-curva-revelado (exponencial de salida, sin
+   sobreimpulso). «Nada rebota» sigue vigente.
+   ========================================================================== */
+
+/* ── Lienzo: grano y luz de fondo ──────────────────────────────────────── */
+
+/* Un grano finísimo sobre todo el sitio: quita el aspecto de pantalla plana
+   y une las capas de luz. Va encima de todo, sin capturar el puntero. */
+.luz-grano {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  /* Sin mezcla: un modo de fusión sobre toda la pantalla obliga a recomponer
+     la página entera en cada fotograma de cualquier animación. */
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+[data-tema='claro'] .luz-grano {
+  opacity: 0.035;
+}
+
+/* Barra de avance de lectura: un hilo de luz arriba del todo. */
+.luz-avance {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(var(--progreso, 0));
+  background: linear-gradient(90deg, var(--ay-azul-500), var(--ay-acento), var(--ay-materia));
+  box-shadow: var(--ay-resplandor-sm);
+}
+
+/* Aurora: tres focos de luz que derivan despacio detrás de una sección.
+   Son degradados radiales, no filtros: se mueven con transform y no cuestan. */
+.luz-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.luz-aurora > span {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: luz-deriva 26s var(--ay-curva-corriente) infinite alternate;
+}
+.luz-aurora > span:nth-child(1) {
+  left: -20vmax;
+  top: -35vmax;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--ay-acento) 26%, transparent), transparent);
+}
+.luz-aurora > span:nth-child(2) {
+  right: -25vmax;
+  top: -20vmax;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--ay-azul-500) 24%, transparent), transparent);
+  animation-duration: 32s;
+  animation-direction: alternate-reverse;
+}
+.luz-aurora > span:nth-child(3) {
+  left: 20%;
+  bottom: -45vmax;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--ay-materia) 14%, transparent), transparent);
+  animation-duration: 38s;
+}
+[data-tema='claro'] .luz-aurora > span {
+  opacity: 0.55;
+}
+@keyframes luz-deriva {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6vmax, 4vmax, 0) scale(1.12);
+  }
+}
+
+/* Horizonte: el arco de luz al pie de la portada, como el borde de un
+   planeta. Separa la portada del resto sin una línea dura. */
+.luz-horizonte {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 160%;
+  height: 360px;
+  transform: translate(-50%, 62%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--ay-lienzo) 86%, transparent 100%);
+  box-shadow:
+    0 -1px 0 0 color-mix(in oklab, var(--ay-acento) 70%, transparent),
+    0 -24px 80px -16px color-mix(in oklab, var(--ay-acento) 45%, transparent);
+}
+
+/* ── Material: cristal ─────────────────────────────────────────────────── */
+.luz-cristal {
+  background: var(--ay-cristal);
+  border: 1px solid var(--ay-cristal-borde);
+  box-shadow: var(--ay-cristal-brillo), var(--ay-elevacion-1);
+  -webkit-backdrop-filter: blur(var(--ay-desenfoque)) saturate(1.4);
+  backdrop-filter: blur(var(--ay-desenfoque)) saturate(1.4);
+}
+
+/* ── Tarjeta de luz: cristal + foco que sigue al puntero + borde que se
+   enciende donde está el puntero. --mx y --my los pone EfectosLuz. ───── */
+.luz-tarjeta {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--ay-radio-2xl);
+  background: linear-gradient(180deg, var(--ay-cristal-fuerte), var(--ay-cristal));
+  border: 1px solid var(--ay-cristal-borde);
+  box-shadow: var(--ay-cristal-brillo), var(--ay-elevacion-1);
+  transition:
+    transform var(--ay-dur-lenta) var(--ay-curva-revelado),
+    box-shadow var(--ay-dur-lenta) var(--ay-curva-revelado),
+    border-color var(--ay-dur-media) var(--ay-curva-estandar);
+}
+.luz-tarjeta::before,
+.luz-tarjeta::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--ay-dur-media) var(--ay-curva-estandar);
+}
+/* La luz por dentro. */
+.luz-tarjeta::before {
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    480px circle at var(--mx, 50%) var(--my, 0%),
+    var(--ay-foco-luz),
+    transparent 60%
+  );
+}
+/* El filo que se enciende: un anillo de 1 px recortado con máscara. */
+.luz-tarjeta::after {
+  inset: -1px;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 0%),
+    var(--ay-acento),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.luz-tarjeta:hover::before,
+.luz-tarjeta:hover::after,
+.luz-tarjeta:focus-within::after {
+  opacity: 1;
+}
+.luz-tarjeta:hover {
+  border-color: var(--ay-cristal-borde-fuerte);
+  box-shadow: var(--ay-cristal-brillo), var(--ay-elevacion-2);
+}
+.luz-tarjeta[data-elevable]:hover {
+  transform: translateY(calc(var(--ay-esp-1) * -1));
+}
+/* Variante de materia: la luz es de cobre. */
+.luz-tarjeta[data-materia]::before {
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 0%), var(--ay-foco-materia), transparent 60%);
+}
+.luz-tarjeta[data-materia]::after {
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), var(--ay-materia), transparent 70%);
+}
+/* Tarjeta activa (paso de la ruta en curso): el filo queda encendido. */
+.luz-tarjeta[data-encendida] {
+  border-color: color-mix(in oklab, var(--ay-acento) 55%, transparent);
+  box-shadow: var(--ay-cristal-brillo), var(--ay-elevacion-2), var(--ay-resplandor-sm);
+}
+
+/* ── Texto con material ────────────────────────────────────────────────── */
+/* Solo en títulos de 24 px o más: cada parada pasa AA grande (manual 4.0). */
+.luz-texto-luz,
+.luz-texto-metal,
+.luz-texto-plata {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.luz-texto-luz {
+  background-image: var(--ay-degradado-luz);
+}
+.luz-texto-metal {
+  background-image: var(--ay-degradado-metal);
+}
+/* Sin destello animado: animar background-position repinta el texto en el
+   hilo principal en cada fotograma (medido: es lo que más bloqueaba). */
+.luz-texto-plata {
+  background-image: var(--ay-degradado-plata);
+}
+@keyframes luz-destello-texto {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+/* ── Botones ───────────────────────────────────────────────────────────── */
+.luz-boton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--ay-radio-completo);
+  transition:
+    transform var(--ay-dur-media) var(--ay-curva-revelado),
+    box-shadow var(--ay-dur-media) var(--ay-curva-estandar),
+    background-color var(--ay-dur-rapida) var(--ay-curva-estandar),
+    border-color var(--ay-dur-rapida) var(--ay-curva-estandar);
+}
+.luz-boton:active {
+  transform: scale(0.98);
+}
+/* Primario: la luz encendida. Al pasar, resplandor y un destello que cruza. */
+.luz-boton-primario {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--ay-acento) 82%, white), var(--ay-acento));
+  color: var(--ay-sobre-acento);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in oklab, white 45%, transparent),
+    var(--ay-resplandor-sm);
+}
+.luz-boton-primario:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in oklab, white 45%, transparent),
+    var(--ay-resplandor-md);
+}
+.luz-boton-primario::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, color-mix(in oklab, white 55%, transparent) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 800ms var(--ay-curva-revelado);
+}
+.luz-boton-primario:hover::after {
+  transform: translateX(120%);
+}
+/* Secundario: cristal. */
+.luz-boton-secundario {
+  background: var(--ay-cristal);
+  color: var(--ay-texto);
+  border: 1px solid var(--ay-cristal-borde-fuerte);
+  box-shadow: var(--ay-cristal-brillo);
+  -webkit-backdrop-filter: blur(var(--ay-desenfoque));
+  backdrop-filter: blur(var(--ay-desenfoque));
+}
+.luz-boton-secundario:hover {
+  background: var(--ay-cristal-fuerte);
+  border-color: color-mix(in oklab, var(--ay-acento) 55%, transparent);
+  transform: translateY(-1px);
+}
+
+/* Enlace con subrayado de luz que crece desde la izquierda. */
+.luz-enlace {
+  background-image: linear-gradient(var(--ay-acento), var(--ay-acento));
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition:
+    background-size var(--ay-dur-lenta) var(--ay-curva-revelado),
+    color var(--ay-dur-rapida) var(--ay-curva-estandar);
+}
+.luz-enlace:hover,
+.luz-enlace[aria-current] {
+  background-size: 100% 1px;
+}
+
+/* Píldora: etiquetas y ejemplos. */
+.luz-pildora {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ay-esp-2);
+  border-radius: var(--ay-radio-completo);
+  background: var(--ay-cristal-fuerte);
+  border: 1px solid var(--ay-cristal-borde);
+  box-shadow: var(--ay-cristal-brillo);
+}
+button.luz-pildora {
+  transition:
+    border-color var(--ay-dur-rapida) var(--ay-curva-estandar),
+    background-color var(--ay-dur-rapida) var(--ay-curva-estandar),
+    transform var(--ay-dur-media) var(--ay-curva-revelado),
+    color var(--ay-dur-rapida) var(--ay-curva-estandar);
+}
+button.luz-pildora:hover {
+  border-color: color-mix(in oklab, var(--ay-acento) 60%, transparent);
+  background: var(--ay-cristal-fuerte);
+  color: var(--ay-texto);
+  transform: translateY(-1px);
+}
+/* El punto que late dentro de una píldora: «encendido». */
+.luz-punto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ay-acento);
+  box-shadow: var(--ay-resplandor-sm);
+  animation: latido 2.4s ease-in-out infinite;
+}
+
+/* ── Cabecera flotante de cristal ──────────────────────────────────────── */
+.luz-cabecera {
+  transition:
+    background-color var(--ay-dur-media) var(--ay-curva-estandar),
+    box-shadow var(--ay-dur-media) var(--ay-curva-estandar),
+    border-color var(--ay-dur-media) var(--ay-curva-estandar),
+    max-width var(--ay-dur-lenta) var(--ay-curva-revelado);
+}
+[data-desplazado] .luz-cabecera {
+  background: var(--ay-cristal-fuerte);
+  border-color: var(--ay-cristal-borde-fuerte);
+  box-shadow: var(--ay-cristal-brillo), var(--ay-elevacion-2);
+}
+
+/* ── Barra de órdenes con borde de luz giratorio (el enrutador) ────────── */
+/* El borde es un cuadrado con degradado cónico que GIRA CON TRANSFORM detrás
+   de la barra (se compone en la GPU, sin repintar). La barra recorta lo que
+   sobra y su relleno opaco deja ver solo 1 px de luz alrededor. */
+.luz-orden {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--ay-radio-3xl);
+  padding: 1px;
+  background: var(--ay-cristal-borde-fuerte);
+  box-shadow: var(--ay-elevacion-2), 0 0 48px -8px color-mix(in oklab, var(--ay-acento) 35%, transparent);
+}
+.luz-orden::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 140%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    transparent 0deg,
+    var(--ay-acento) 60deg,
+    var(--ay-azul-300) 110deg,
+    transparent 170deg,
+    transparent 200deg,
+    var(--ay-materia) 260deg,
+    transparent 320deg
+  );
+  animation: luz-gira 6s linear infinite;
+}
+@keyframes luz-gira {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+.luz-orden-interior {
+  border-radius: calc(var(--ay-radio-3xl) - 1px);
+  background: color-mix(in oklab, var(--ay-superficie) 92%, var(--ay-acento));
+}
+.luz-orden:focus-within {
+  box-shadow: var(--ay-elevacion-2), 0 0 64px -8px color-mix(in oklab, var(--ay-acento) 55%, transparent);
+}
+.luz-orden-campo {
+  background: transparent;
+  outline: none;
+}
+/* Con teclado el anillo se ve en la barra (abajo) y también aquí. */
+.luz-orden-campo:focus-visible {
+  outline: 2px solid var(--ay-acento);
+  outline-offset: -2px;
+}
+.viva-il-marca {
+  fill: none;
+  stroke: var(--ay-acento);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.luz-orden-campo::placeholder {
+  color: var(--ay-texto-tenue);
+}
+/* El foco del campo se ve en la barra entera (§5.4: el foco nunca se quita). */
+.luz-orden:focus-within {
+  outline: 2px solid var(--ay-acento);
+  outline-offset: 3px;
+}
+
+/* ── Escenario de Emi: Emi presentado como producto ────────────────────── */
+.luz-escenario {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+@media (min-width: 1024px) {
+  .luz-escenario {
+    transform: translateY(calc(var(--p, 0) * 60px));
+  }
+}
+.luz-escenario-halo {
+  position: absolute;
+  inset: 4% 8% 18%;
+  z-index: -3;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--ay-acento) 34%, transparent), transparent);
+  animation: luz-halo var(--ay-dur-respiracion) var(--ay-curva-corriente) infinite;
+}
+@keyframes luz-halo {
+  50% {
+    transform: scale(1.06);
+    opacity: 0.75;
+  }
+}
+.luz-escenario-disco {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -2;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 30%, var(--ay-cristal-fuerte), transparent 65%),
+    var(--ay-cristal);
+  border: 1px solid var(--ay-cristal-borde);
+  box-shadow: var(--ay-cristal-brillo), var(--ay-elevacion-3);
+}
+/* En tema claro el disco es de Ónix: Emi es blanco y necesita su noche. */
+[data-tema='claro'] .luz-escenario-disco {
+  background: radial-gradient(circle at 50% 30%, var(--ay-onix-600), var(--ay-onix-900) 70%);
+  border-color: var(--ay-onix-700);
+}
+.luz-escenario-anillos {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+.luz-escenario-anillos circle {
+  fill: none;
+  stroke-width: 1;
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+}
+.luz-anillo-fino {
+  stroke: var(--ay-cristal-borde-fuerte);
+}
+.luz-anillo-guiones {
+  stroke: color-mix(in oklab, var(--ay-acento) 55%, transparent);
+  stroke-dasharray: 2 10;
+}
+.luz-anillo-arco {
+  stroke: var(--ay-acento);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.luz-anillo-arco-materia {
+  stroke: var(--ay-materia);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+/* Cada capa de anillos es un <svg> que gira entero con transform: así lo
+   compone la GPU. Rotar círculos dentro del SVG repinta en el hilo principal. */
+.luz-giro-horario {
+  animation: luz-gira 14s linear infinite;
+}
+.luz-giro-antihorario {
+  animation: luz-gira 22s linear infinite reverse;
+}
+.luz-escenario-suelo {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 2%;
+  height: 40px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--ay-acento) 45%, transparent), transparent);
+  filter: blur(6px);
+}
+.luz-globo {
+  border-radius: var(--ay-radio-2xl);
+  border-bottom-left-radius: var(--ay-radio-sm);
+}
+.luz-globo::after {
+  display: none;
+}
+
+/* ── Portada ───────────────────────────────────────────────────────────── */
+.luz-portada {
+  min-height: min(100svh, 64rem);
+  display: flex;
+  align-items: center;
+}
+.luz-portada > .luz-portada-contenido {
+  width: 100%;
+}
+/* La portada se aleja al bajar solo en escritorio, donde cabe en una
+   pantalla. En móvil se lee mientras se baja: ahí no se desvanece. */
+@media (min-width: 1024px) {
+  .luz-portada > .luz-portada-contenido {
+    transform: translateY(calc(var(--p, 0) * 96px)) scale(calc(1 - var(--p, 0) * 0.05));
+    opacity: calc(1 - var(--p, 0) * 1.15);
+    will-change: transform, opacity;
+  }
+}
+/* La luz que sigue al puntero por toda la portada. */
+.luz-portada::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 40%), var(--ay-foco-luz), transparent 65%);
+}
+/* El Campo, más sutil: es textura, no protagonista. */
+.luz-portada .viva-campo {
+  opacity: 0.55;
+  mask-image: radial-gradient(ellipse 70% 70% at 70% 45%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 70% 45%, black 20%, transparent 75%);
+}
+
+/* Entrada de la portada: nitidez y altura, en cascada. No parte de opacidad
+   cero para no retrasar el primer pintado del titular (LCP). */
+@keyframes luz-intro {
+  from {
+    opacity: 0.01;
+    transform: translateY(24px);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+[data-luz] .luz-intro {
+  animation: luz-intro var(--ay-dur-revelado) var(--ay-curva-revelado) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+/* ── Revelado al desplazar (EfectosLuz pone data-luz y .luz-visible) ───── */
+[data-luz] [data-revela]:not(.luz-visible) {
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(10px);
+}
+[data-luz] [data-revela] {
+  transition:
+    opacity var(--ay-dur-revelado) var(--ay-curva-revelado),
+    transform var(--ay-dur-revelado) var(--ay-curva-revelado),
+    filter var(--ay-dur-revelado) var(--ay-curva-revelado);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+/* Una tarjeta ya revelada recupera sus transiciones propias de hover. */
+[data-luz] .luz-tarjeta[data-revela].luz-visible {
+  transition:
+    opacity var(--ay-dur-revelado) var(--ay-curva-revelado),
+    transform var(--ay-dur-lenta) var(--ay-curva-revelado),
+    filter var(--ay-dur-revelado) var(--ay-curva-revelado),
+    box-shadow var(--ay-dur-lenta) var(--ay-curva-revelado),
+    border-color var(--ay-dur-media) var(--ay-curva-estandar);
+}
+
+/* ── Manifiesto: las palabras se encienden al desplazar ────────────────── */
+.luz-manifiesto-palabra {
+  /* Mínimo 0.42: aun apagada, la palabra pasa AA de texto grande (3:1). */
+  opacity: clamp(0.42, calc((var(--p, 1) * 1.35 - var(--k, 0)) * 9), 1);
+  transition: opacity 120ms linear;
+}
+
+/* ── Rejilla bento ─────────────────────────────────────────────────────── */
+.luz-bento {
+  display: grid;
+  gap: var(--ay-esp-6);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+  .luz-bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .luz-bento > :nth-child(1) {
+    grid-column: span 7;
+  }
+  .luz-bento > :nth-child(2) {
+    grid-column: span 5;
+  }
+  .luz-bento > :nth-child(3) {
+    grid-column: span 5;
+  }
+  .luz-bento > :nth-child(4) {
+    grid-column: span 7;
+  }
+}
+/* El icono de cada línea vive en una pastilla de cristal que brilla. */
+.luz-icono {
+  display: inline-grid;
+  place-items: center;
+  width: var(--ay-esp-12);
+  height: var(--ay-esp-12);
+  border-radius: var(--ay-radio-xl);
+  background: linear-gradient(180deg, var(--ay-cristal-fuerte), var(--ay-cristal));
+  border: 1px solid var(--ay-cristal-borde-fuerte);
+  box-shadow: var(--ay-cristal-brillo), var(--ay-resplandor-sm);
+}
+.luz-icono[data-materia] {
+  box-shadow: var(--ay-cristal-brillo), var(--ay-resplandor-materia);
+}
+
+/* ── Ruta del método: riel de luz que se llena ─────────────────────────── */
+.luz-riel {
+  position: absolute;
+  left: 0;
+  top: var(--ay-esp-6);
+  bottom: var(--ay-esp-6);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ay-cristal-borde-fuerte);
+}
+.luz-riel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: top;
+  transform: scaleY(var(--avance, 0.25));
+  background: linear-gradient(180deg, var(--ay-acento), var(--ay-azul-300) 70%, var(--ay-materia));
+  box-shadow: var(--ay-resplandor-sm);
+  transition: transform var(--ay-dur-revelado) var(--ay-curva-revelado);
+}
+.luz-numero {
+  font-family: var(--ay-fuente-tecnica);
+  -webkit-text-stroke: 1px var(--ay-cristal-borde-fuerte);
+  color: transparent;
+  transition:
+    color var(--ay-dur-lenta) var(--ay-curva-estandar),
+    -webkit-text-stroke-color var(--ay-dur-lenta) var(--ay-curva-estandar);
+}
+[data-encendida] .luz-numero {
+  color: var(--ay-acento);
+  -webkit-text-stroke-color: transparent;
+  text-shadow: var(--ay-resplandor-sm);
+}
+
+/* ── Cierre: la llave de metal ─────────────────────────────────────────── */
+.luz-cierre-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 60% at 78% 50%, color-mix(in oklab, var(--ay-materia) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 15% 100%, color-mix(in oklab, var(--ay-acento) 10%, transparent), transparent 70%);
+}
+.luz-llave {
+  filter: drop-shadow(0 0 24px color-mix(in oklab, var(--ay-materia) 55%, transparent));
+}
+.luz-llave-capa {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+.luz-llave-capa.luz-giro-antihorario {
+  animation-duration: 40s;
+}
+
+/* ── Movimiento reducido y captura: se queda el estado final ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  .luz-aurora > span,
+  .luz-texto-luz,
+  .luz-texto-metal,
+  .luz-orden::before,
+  .luz-orden::after,
+  .luz-escenario-halo,
+  .luz-anillo-guiones,
+  .luz-giro-horario,
+  .luz-giro-antihorario,
+  .luz-punto {
+    animation: none !important;
+  }
+  .luz-portada > .luz-portada-contenido,
+  .luz-escenario {
+    transform: none;
+    opacity: 1;
+  }
+}
+[data-captura] .luz-aurora > span,
+[data-captura] .luz-texto-luz,
+[data-captura] .luz-texto-metal,
+[data-captura] .luz-orden::before,
+[data-captura] .luz-orden::after,
+[data-captura] .luz-escenario-halo,
+[data-captura] .luz-anillo-guiones,
+[data-captura] .luz-anillo-arco,
+[data-captura] .luz-anillo-arco-materia,
+[data-captura] .luz-giro-horario,
+[data-captura] .luz-giro-antihorario,
+[data-captura] .luz-punto {
+  animation: none !important;
+}
+[data-captura] .luz-grano,
+[data-captura] .luz-portada::before {
+  display: none;
+}
+[data-captura] .luz-portada {
+  min-height: 0;
+}
+
+/* La llave en metal: el trazo toma el degradado de cobre del manual 4.0. */
+.luz-llave .viva-llave-anillo,
+.luz-llave .viva-llave-tallo {
+  stroke: url(#luz-metal);
+}
+.luz-llave .luz-anillo-fino,
+.luz-llave .luz-anillo-arco-materia {
+  fill: none;
+  stroke-width: 1;
+}
+.luz-llave .luz-anillo-arco-materia {
+  stroke-width: 2;
+}
+.luz-parada-1 {
+  stop-color: var(--ay-cobre-200);
+}
+.luz-parada-2 {
+  stop-color: var(--ay-cobre-400);
+}
+.luz-parada-3 {
+  stop-color: var(--ay-cobre-600);
+}
+[data-tema='claro'] .luz-parada-1 {
+  stop-color: var(--ay-cobre-500);
+}
+[data-tema='claro'] .luz-parada-2 {
+  stop-color: var(--ay-cobre-700);
+}
+[data-tema='claro'] .luz-parada-3 {
+  stop-color: var(--ay-cobre-900);
+}
+/* La luz del puntero también en el cierre, en cobre. */
+.luz-portada-cierre::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(560px circle at var(--mx, 75%) var(--my, 50%), var(--ay-foco-materia), transparent 65%);
+}
+
+/* ── Captura (§6.4): cada formato enseña lo que cabe entero ─────────────── */
+[data-captura] .luz-bento > :nth-child(n + 2) {
+  display: none;
+}
+[data-captura] .luz-bento footer,
+[data-captura] .luz-riel {
+  display: none;
+}
+[data-captura] .viva-pasos {
+  padding-left: 0;
+}
+[data-captura] .luz-escenario-anillos,
+[data-captura='4x5'] .luz-escenario-disco,
+[data-captura='1x1'] .luz-escenario-disco {
+  display: none;
+}
+[data-captura] .luz-escenario {
+  aspect-ratio: auto;
+  padding-block: var(--ay-esp-8);
+}
+[data-captura] .luz-portada .luz-globo {
+  position: static;
+  margin-bottom: var(--ay-esp-4);
+}
+[data-captura] [data-revela] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Títulos de sección: plata, y su palabra de acento en luz. Así las
+   secciones heredadas entran en la 4.0 sin tocar su marcado. Sin :has(): un
+   selector :has() obliga a revalidar estilos en cada cambio del DOM. Un icono
+   dentro de un título toma color propio, porque currentColor sería transparente. */
+main section h2 {
+  background-image: var(--ay-degradado-plata);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+main section h2 .text-acento {
+  background-image: var(--ay-degradado-luz);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+main section h2 svg {
+  color: var(--ay-acento);
+}
+main section h2 .text-materia {
+  background-image: var(--ay-degradado-metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Preguntas: cada fila se enciende al pasar. */
+main details {
+  transition: border-color var(--ay-dur-media) var(--ay-curva-estandar);
+}
+main details:hover {
+  border-color: color-mix(in oklab, var(--ay-acento) 45%, transparent);
+}
+main details summary {
+  transition: color var(--ay-dur-rapida) var(--ay-curva-estandar);
+}
+main details:hover summary {
+  color: var(--ay-acento);
+}
+
+/* Lo que no se ve no se anima: EfectosLuz pone data-fuera a las secciones
+   con data-pausa cuando salen de la pantalla. */
+[data-fuera] *,
+[data-fuera]::before,
+[data-fuera]::after {
+  animation-play-state: paused !important;
+}
+
+/* Captura de la portada: sin el relleno de pantalla completa, sin globo y
+   con Emi entero (§4.8: se escala, nunca se corta). */
+[data-captura] .luz-portada-contenido {
+  padding-block: 0 !important;
+}
+[data-captura] .luz-portada .luz-globo,
+[data-captura] .luz-escenario-disco,
+[data-captura] .luz-horizonte {
+  display: none;
+}
+[data-captura] .luz-escenario {
+  padding-block: var(--ay-esp-4);
+}
+[data-captura='9x16'] .luz-portada svg[data-emi-pose] {
+  height: 280px;
+  width: auto;
+}
+/* En los formatos cortos la tarjeta del banco enseña la demo, no la prosa. */
+[data-captura='4x5'] .luz-linea-descripcion,
+[data-captura='1x1'] .luz-linea-descripcion,
+[data-captura='og'] .luz-linea-descripcion {
+  display: none;
+}
+[data-captura='4x5'] .viva-panel-barras {
+  height: var(--ay-esp-24);
+}
+[data-captura] .viva-captura-cuerpo > .luz-portada {
+  align-self: stretch;
+}
+[data-captura] .viva-paso {
+  padding: var(--ay-esp-4) var(--ay-esp-6);
+}
+[data-captura] .viva-pasos {
+  gap: var(--ay-esp-3);
+}
+[data-captura] .luz-numero {
+  font-size: var(--ay-texto-titulo-3);
+  line-height: var(--ay-texto-titulo-3-lh);
+}
+[data-captura='og'] #como-trabajamos figure {
+  display: none;
+}

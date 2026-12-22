@@ -14,6 +14,7 @@ import { AvisoCookies } from './components/AvisoCookies';
 import { useAncla } from './hooks/useAncla';
 import { useVistaDePagina } from './medicion/useVistaDePagina';
 import { useCaptura } from './viva/modos';
+import { EfectosLuz } from './luz/EfectosLuz';
 import {
   RUTA_CASOS,
   RUTA_ENLACES,
@@ -72,7 +73,11 @@ const GALERIA_CASOS = `${RUTA_PROYECTOS}#casos`;
 function App() {
   const { t } = useTranslation();
   /* /enlaces es la bio de las redes: solo logotipo y botones. */
-  const enEnlaces = useLocation().pathname.replace(/\/$/, '') === RUTA_ENLACES;
+  const ruta = useLocation().pathname.replace(/\/$/, '');
+  const enEnlaces = ruta === RUTA_ENLACES;
+  /* Propuesta 4.0 · en inicio la portada sube bajo la cabecera de cristal:
+     la luz de la portada empieza en el borde de la pantalla. */
+  const enInicio = ruta === '';
   /* Modo captura (propuesta 3.0, §6.4): la sección sola, sin marco ni avisos. */
   const captura = useCaptura();
   const conMarco = !enEnlaces && !captura;
@@ -88,9 +93,11 @@ function App() {
       </a>
 
       {conMarco && <Navbar />}
+      <EfectosLuz />
+      {!captura && <div className="luz-grano" aria-hidden="true" />}
 
       {/* La cabecera es fija: se compensa su alto para no tapar el contenido. */}
-      <main id="contenido" className={conMarco ? 'pt-16' : undefined}>
+      <main id="contenido" className={conMarco && !enInicio ? 'pt-16' : undefined}>
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Inicio />} />

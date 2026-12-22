@@ -25,17 +25,13 @@ export const Tarjeta = ({
   children,
   ...props
 }) => (
+  /* Propuesta 4.0 (§5.3): la tarjeta es de cristal y la luz sigue al puntero
+     (.luz-tarjeta + data-foco). La interactiva además se eleva al pasar. */
   <Como
-    className={[
-      'rounded-lg bg-superficie p-6',
-      'border',
-      destacada ? 'border-acento' : 'border-borde',
-      interactiva &&
-        'transition-colors duration-media ease-estandar hover:border-borde-fuerte hover:bg-superficie-elevada',
-      className,
-    ]
-      .filter(Boolean)
-      .join(' ')}
+    data-foco=""
+    data-elevable={interactiva ? '' : undefined}
+    data-encendida={destacada ? '' : undefined}
+    className={['luz-tarjeta p-6', className].filter(Boolean).join(' ')}
     {...props}
   >
     {children}
