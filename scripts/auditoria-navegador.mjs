@@ -176,7 +176,15 @@ const informe = [];
 
 for (const [vista, viewport, movil] of VISTAS) {
   for (const lang of ['es', 'en']) {
-    const ctx = await navegador.newContext({ viewport, isMobile: movil, deviceScaleFactor: movil ? 2 : 1 });
+    // Movimiento reducido: las demos vivas de la portada (registro, pedidos)
+    // se congelan. La auditoría lee una foto del DOM nodo por nodo; un nodo
+    // que el registro retira a mitad de la lectura la rompería.
+    const ctx = await navegador.newContext({
+      viewport,
+      isMobile: movil,
+      deviceScaleFactor: movil ? 2 : 1,
+      reducedMotion: 'reduce',
+    });
     const p = await ctx.newPage();
     const cdp = await ctx.newCDPSession(p);
     await cdp.send('DOM.enable');
