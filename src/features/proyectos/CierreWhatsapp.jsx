@@ -15,9 +15,16 @@ export const CierreWhatsapp = ({ proyecto, idioma }) => {
   const { t } = useTranslation();
 
   return (
-    <section className="mt-24 rounded-lg border border-borde bg-superficie p-6 md:p-8">
-      <h2 className="max-w-lectura text-titulo-2 text-texto">{t('caso.cierreTitulo')}</h2>
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+    <section
+      className="luz-tarjeta relative mt-24 overflow-hidden p-8 sm:p-12 lg:p-16"
+      data-foco=""
+      data-encendida=""
+      data-pausa=""
+    >
+      <div className="luz-cierre-aurora" aria-hidden="true" />
+      <h2 className="max-w-lectura text-display-l text-texto">{t('caso.cierreTitulo')}</h2>
+      <p className="mt-4 max-w-lectura text-cuerpo-l text-texto-suave">{t('caso.cierreEntradilla')}</p>
+      <div className="mt-10 flex flex-col gap-4 sm:flex-row">
         <Boton
           variante="primario"
           tamano="grande"

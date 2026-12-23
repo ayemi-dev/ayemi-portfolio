@@ -93,10 +93,11 @@ export const diagramaDe = (proyecto) => {
 /**
  * Mensaje de WhatsApp de la página de caso (design.md): «Hola, vi «<título>»
  * en ayemi.org y quiero algo así para mi negocio.» El dominio sale de
- * `SITIO.url`.
+ * `SITIO.url`. `clave` elige otra plantilla con los mismos datos: la demo
+ * guiada (`caso.mensajeDemoGuiada`) o el código (`caso.mensajeCodigo`).
  */
-export const mensajeDeProyecto = (proyecto, idioma) =>
-  i18n.getFixedT(idioma)('caso.mensajeProyecto', {
+export const mensajeDeProyecto = (proyecto, idioma, clave = 'caso.mensajeProyecto') =>
+  i18n.getFixedT(idioma)(clave, {
     titulo: proyecto.textos[idioma].titulo,
     dominio: SITIO.url.replace(/^https?:\/\//, ''),
   });

@@ -31,7 +31,7 @@ const Grupo = ({ id, etiqueta, opciones, activos, onCambiar }) => (
               type="button"
               aria-pressed={activo}
               onClick={() => onCambiar(valor)}
-              className="ay-toque inline-flex h-8 cursor-pointer items-center gap-2 rounded-md border border-borde-fuerte px-3 font-mono text-micro text-texto-suave transition-colors duration-rapida ease-estandar hover:border-texto-tenue hover:text-texto active:bg-superficie aria-pressed:border-acento aria-pressed:bg-superficie-elevada aria-pressed:text-texto"
+              className="luz-pildora ay-toque h-8 cursor-pointer px-3 font-mono text-micro text-texto-suave hover:text-texto aria-pressed:border-acento aria-pressed:text-texto"
             >
               {activo && <IconoComprobacion tamano={16} className="text-acento" />}
               {texto}
@@ -74,13 +74,23 @@ export const FiltrosProyectos = ({
         />
       )}
       {stacks.length > 0 && (
-        <Grupo
-          id="filtro-stack"
-          etiqueta={t('proyectos.filtroStack')}
-          opciones={stacks}
-          activos={stacksActivos}
-          onCambiar={(valor) => onCambiar('stack', valor)}
-        />
+        /* Con muchas tecnologías la lista tapaba la galería: queda plegada,
+           y abierta si la URL ya trae alguna activa. */
+        <details className="group/stack" open={stacksActivos.length > 0 || undefined}>
+          <summary className="ay-toque inline-flex cursor-pointer list-none items-center gap-2 rounded-sm font-mono text-etiqueta uppercase text-texto-suave hover:text-texto [&::-webkit-details-marker]:hidden">
+            <span aria-hidden="true" className="transition-transform duration-media ease-estandar group-open/stack:rotate-90">›</span>
+            {t('proyectos.filtroStackAbrir')} ({stacks.length})
+          </summary>
+          <div className="mt-4">
+            <Grupo
+              id="filtro-stack"
+              etiqueta={t('proyectos.filtroStack')}
+              opciones={stacks}
+              activos={stacksActivos}
+              onCambiar={(valor) => onCambiar('stack', valor)}
+            />
+          </div>
+        </details>
       )}
     </div>
   );

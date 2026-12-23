@@ -1,0 +1,164 @@
+/*
+ * Portafolio con luz · propuesta 4.0 «Luz y materia» aplicada a /proyectos,
+ * /proyectos/<slug> y /casos/<slug> (guía del portafolio, 23/12/2026).
+ *
+ * Reutiliza los materiales de ayemi-luz.css (aurora, tarjeta, píldora,
+ * cristal) y añade lo propio de enseñar software: el marco de navegador, el
+ * marco de teléfono y el carrusel de capturas.
+ *
+ * §5.9 · Solo se anima transform y opacity; la aurora de la cabecera lleva
+ * data-pausa y se detiene fuera de pantalla.
+ */
+
+/* ── Cabecera de página con aurora ─────────────────────────────────────── */
+.luz-pagina-cabecera {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.luz-pagina-cabecera::after {
+  /* El borde inferior de la cabecera se funde con el lienzo. */
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--ay-esp-24);
+  background: linear-gradient(transparent, var(--ay-lienzo));
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ── Cifras en cristal ─────────────────────────────────────────────────── */
+.luz-cifra {
+  border-radius: var(--ay-radio-xl);
+  background: linear-gradient(180deg, var(--ay-cristal-fuerte), var(--ay-cristal));
+  border: 1px solid var(--ay-cristal-borde);
+  box-shadow: var(--ay-cristal-brillo);
+}
+
+/* ── Marco de navegador ────────────────────────────────────────────────── */
+.luz-marco {
+  overflow: hidden;
+  border-radius: var(--ay-radio-xl);
+  border: 1px solid var(--ay-cristal-borde-fuerte);
+  background: var(--ay-superficie);
+  box-shadow: var(--ay-elevacion-1);
+}
+.luz-marco-barra {
+  display: flex;
+  align-items: center;
+  gap: var(--ay-esp-2);
+  height: var(--ay-esp-8);
+  padding-inline: var(--ay-esp-3);
+  background: var(--ay-superficie-elevada);
+  border-bottom: 1px solid var(--ay-cristal-borde);
+}
+.luz-marco-barra > span {
+  width: var(--ay-esp-2);
+  height: var(--ay-esp-2);
+  border-radius: 50%;
+  background: var(--ay-borde-fuerte);
+}
+.luz-marco-barra > span:first-child {
+  background: color-mix(in oklab, var(--ay-materia) 70%, var(--ay-borde-fuerte));
+}
+.luz-marco-imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform var(--ay-dur-revelado) var(--ay-curva-revelado);
+}
+/* En la tarjeta de la galería, la captura se acerca al pasar. */
+.luz-tarjeta:hover .luz-marco-imagen,
+.luz-tarjeta:focus-within .luz-marco-imagen {
+  transform: scale(1.035);
+}
+
+/* ── Marco de teléfono ─────────────────────────────────────────────────── */
+.luz-telefono {
+  position: relative;
+  padding: var(--ay-esp-2);
+  border-radius: var(--ay-radio-3xl);
+  background: var(--ay-onix-950);
+  border: 1px solid var(--ay-cristal-borde-fuerte);
+  box-shadow: var(--ay-cristal-brillo), var(--ay-elevacion-2);
+}
+.luz-telefono::before {
+  /* La isla de la cámara. */
+  content: '';
+  position: absolute;
+  top: var(--ay-esp-4);
+  left: 50%;
+  width: 28%;
+  height: var(--ay-esp-4);
+  border-radius: var(--ay-radio-completo);
+  background: var(--ay-onix-950);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.luz-telefono > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--ay-radio-3xl) - var(--ay-esp-2));
+}
+
+/* ── Carrusel de capturas ──────────────────────────────────────────────── */
+.luz-carrusel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(88%, 52rem);
+  gap: var(--ay-esp-6);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--ay-esp-1);
+  padding: var(--ay-esp-2) var(--ay-esp-1) var(--ay-esp-6);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ay-borde-fuerte) transparent;
+}
+.luz-carrusel[data-telefonos] {
+  grid-auto-columns: min(62%, 15rem);
+}
+.luz-carrusel > * {
+  scroll-snap-align: start;
+}
+.luz-carrusel:focus-visible {
+  outline: 2px solid var(--ay-acento);
+  outline-offset: 2px;
+  border-radius: var(--ay-radio-xl);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .luz-carrusel {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ── Estado de un proyecto en el taller ────────────────────────────────── */
+.luz-punto[data-materia] {
+  background: var(--ay-materia);
+  box-shadow: var(--ay-resplandor-materia);
+  animation: none;
+}
+
+/* ── El diagrama de arquitectura, en su propia lámina ──────────────────── */
+.luz-lamina {
+  overflow-x: auto;
+  border-radius: var(--ay-radio-xl);
+  background: var(--ay-lienzo-profundo);
+  border: 1px solid var(--ay-cristal-borde);
+}
+.luz-lamina > svg {
+  display: block;
+  width: 100%;
+  min-width: 30rem;
+  height: auto;
+}
+.luz-lamina:focus-visible {
+  outline: 2px solid var(--ay-acento);
+  outline-offset: 2px;
+}
+.luz-marco[data-recorte] .luz-marco-imagen {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}

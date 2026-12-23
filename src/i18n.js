@@ -989,6 +989,30 @@ const es = {
     vacioTitulo: 'Ningún proyecto coincide con estos filtros.',
     vacioTexto: 'Quita alguno para ver más proyectos.',
     quitarFiltros: 'Quitar filtros',
+    // ── Galería 4.0 (guía del portafolio, 23/12/2026) ─────────────────────
+    cifras: {
+      publicados: 'proyectos publicados',
+      laboratorio: 'demos del laboratorio',
+      enCurso: 'más en el taller',
+    },
+    masPiezas: '+{{count}}',
+    filtroStackAbrir: 'Filtrar por tecnología',
+    conVideo: 'Video de {{s}} s',
+    demoEnVivo: 'Demo en vivo',
+    demoGuiada: 'Demo guiada',
+    verProyecto: 'Ver el proyecto',
+    taller: {
+      etiqueta: 'EN EL TALLER',
+      titulo: 'Lo que estamos ',
+      acento: 'construyendo',
+      tituloDespues: '.',
+      entradilla:
+        'Proyectos con el código avanzado que todavía no tienen su ficha. Cuando la tengan, aparecerán arriba con video, capturas y demo.',
+      estados: {
+        staging: 'Demo en pruebas',
+        construccion: 'En construcción',
+      },
+    },
   },
 
   caso: {
@@ -1009,7 +1033,7 @@ const es = {
     claveDePrueba: 'Clave de prueba',
     copiar: 'Copiar',
     copiado: 'Copiado',
-    seReinicia: 'La demo se reinicia cada {{cada}}.',
+    seReinicia: 'Reinicio de la demo: {{cada}}.',
     comoEstaHecho: 'Cómo está hecho',
     verCodigo: 'Ver el código',
     entregariamos: 'Lo que entregaríamos',
@@ -1030,6 +1054,24 @@ const es = {
     cierreTitulo: '¿Lo quieres para tu negocio?',
     cierreBoton: 'Escríbenos por WhatsApp',
     mensajeProyecto: 'Hola, vi «{{titulo}}» en {{dominio}} y quiero algo así para mi negocio.',
+    // ── Página de proyecto 4.0 ───────────────────────────────────────────
+    volver: 'Todos los proyectos',
+    verVideo: 'Ver el video',
+    clienteEtiqueta: 'Caso de cliente',
+    enEscritorio: 'En escritorio',
+    enTelefono: 'En el teléfono',
+    anterior: 'Anterior',
+    siguiente: 'Siguiente',
+    demoGuiadaTitulo: 'Te la mostramos en vivo',
+    demoGuiadaTexto:
+      'Esta demo no está abierta al público. Escríbenos y te la enseñamos en una llamada, con datos de prueba.',
+    demoGuiadaBoton: 'Pedir la demo guiada',
+    mensajeDemoGuiada: 'Hola, vi «{{titulo}}» en {{dominio}} y quiero ver la demo guiada.',
+    codigoTitulo: 'El código',
+    codigoSolicitud: 'El repositorio no es público. Si quieres revisarlo, pídelo y lo recorremos contigo.',
+    codigoBoton: 'Pedir acceso al código',
+    mensajeCodigo: 'Hola, vi «{{titulo}}» en {{dominio}} y me gustaría revisar el código.',
+    cierreEntradilla: 'Lo adaptamos a tu operación y te lo entregamos documentado, probado y a tu nombre.',
   },
 
   // ── Portada: destacados, transparencia y preguntas (refactorización 2026-11, T9)
@@ -2064,6 +2106,29 @@ const en = {
     vacioTitulo: 'No project matches these filters.',
     vacioTexto: 'Remove one to see more projects.',
     quitarFiltros: 'Clear filters',
+    cifras: {
+      publicados: 'published projects',
+      laboratorio: 'lab demos',
+      enCurso: 'more in the workshop',
+    },
+    masPiezas: '+{{count}}',
+    filtroStackAbrir: 'Filter by technology',
+    conVideo: '{{s}} s video',
+    demoEnVivo: 'Live demo',
+    demoGuiada: 'Guided demo',
+    verProyecto: 'See the project',
+    taller: {
+      etiqueta: 'IN THE WORKSHOP',
+      titulo: 'What we are ',
+      acento: 'building',
+      tituloDespues: '.',
+      entradilla:
+        'Projects with their code well along that do not have their page yet. When they do, they will show up above with video, screenshots and a demo.',
+      estados: {
+        staging: 'Demo in testing',
+        construccion: 'Under construction',
+      },
+    },
   },
 
   caso: {
@@ -2083,7 +2148,7 @@ const en = {
     claveDePrueba: 'Test password',
     copiar: 'Copy',
     copiado: 'Copied',
-    seReinicia: 'The demo resets every {{cada}}.',
+    seReinicia: 'Demo reset: {{cada}}.',
     comoEstaHecho: 'How it is built',
     verCodigo: 'See the code',
     entregariamos: 'What we would deliver',
@@ -2104,6 +2169,23 @@ const en = {
     cierreTitulo: 'Want it for your business?',
     cierreBoton: 'Message us on WhatsApp',
     mensajeProyecto: 'Hi, I saw «{{titulo}}» on {{dominio}} and want something like it for my business.',
+    volver: 'All projects',
+    verVideo: 'Watch the video',
+    clienteEtiqueta: 'Client case',
+    enEscritorio: 'On desktop',
+    enTelefono: 'On the phone',
+    anterior: 'Previous',
+    siguiente: 'Next',
+    demoGuiadaTitulo: 'We will show it to you live',
+    demoGuiadaTexto:
+      'This demo is not open to the public. Message us and we will walk you through it on a call, with test data.',
+    demoGuiadaBoton: 'Ask for the guided demo',
+    mensajeDemoGuiada: 'Hi, I saw «{{titulo}}» on {{dominio}} and I would like to see the guided demo.',
+    codigoTitulo: 'The code',
+    codigoSolicitud: 'The repository is not public. If you want to review it, ask us and we will walk through it with you.',
+    codigoBoton: 'Ask for access to the code',
+    mensajeCodigo: 'Hi, I saw «{{titulo}}» on {{dominio}} and I would like to review the code.',
+    cierreEntradilla: 'We adapt it to your operation and hand it over documented, tested and in your name.',
   },
 
   confianza: {

@@ -1,8 +1,10 @@
 import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Boton } from '../../components/ui/Boton';
-import { IconoComprobacion, IconoEnlaceExterno } from '../../components/marca/Iconos';
+import { IconoComprobacion, IconoEnlaceExterno, IconoMensaje } from '../../components/marca/Iconos';
 import { rastrear } from '../../medicion/medicion';
+import { enlaceWhatsapp } from '../../config/sitio';
+import { mensajeDeProyecto } from '../../config/proyectos';
 
 /**
  * «Pruébalo» · página de una demo del Laboratorio (R5.3)
@@ -14,6 +16,10 @@ import { rastrear } from '../../medicion/medicion';
  * WhatsApp del cierre. §3.6 · Usuario y clave en monoespaciada.
  *
  * El clic en «Abrir la demo» dispara `clic_demo` con el slug del proyecto (R8).
+ *
+ * Sin `demo.url` (opción B de la guía del portafolio, 23/12/2026) ofrece la
+ * demo guiada por WhatsApp: hay demos que no se abren al público, como la del
+ * marketplace mientras su staging lleve datos de una clienta real.
  */
 
 const DatoCopiable = ({ etiqueta, valor }) => {
@@ -52,9 +58,31 @@ const DatoCopiable = ({ etiqueta, valor }) => {
   );
 };
 
-export const BloquePruebalo = ({ demo, proyecto }) => {
+export const BloquePruebalo = ({ demo, proyecto, idioma }) => {
   const { t } = useTranslation();
-  if (!demo?.url) return null;
+
+  if (!demo?.url) {
+    return (
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+        <div>
+          <p className="text-titulo-3 text-texto">{t('caso.demoGuiadaTitulo')}</p>
+          <p className="mt-2 max-w-lectura text-cuerpo text-texto-suave">{t('caso.demoGuiadaTexto')}</p>
+        </div>
+        <Boton
+          variante="secundario"
+          tamano="grande"
+          href={enlaceWhatsapp(mensajeDeProyecto(proyecto, idioma, 'caso.mensajeDemoGuiada'))}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => rastrear('clic_demo', { proyecto: proyecto.slug, guiada: true })}
+        >
+          <IconoMensaje tamano={16} />
+          {t('caso.demoGuiadaBoton')}
+          <span className="sr-only">{t('pie.nuevaPestana')}</span>
+        </Boton>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -65,7 +93,7 @@ export const BloquePruebalo = ({ demo, proyecto }) => {
           href={demo.url}
           target="_blank"
           rel="noopener"
-          onClick={() => rastrear('clic_demo', { proyecto })}
+          onClick={() => rastrear('clic_demo', { proyecto: proyecto.slug })}
         >
           {t('caso.abrirDemo')}
           <IconoEnlaceExterno tamano={16} />
@@ -81,7 +109,9 @@ export const BloquePruebalo = ({ demo, proyecto }) => {
       )}
 
       {demo.seReinicia && (
-        <p className="text-cuerpo-s text-texto-suave">{t('caso.seReinicia', { cada: demo.seReinicia })}</p>
+        <p className="text-cuerpo-s text-texto-suave">{t('caso.seReinicia', {
+            cada: typeof demo.seReinicia === 'string' ? demo.seReinicia : demo.seReinicia[idioma],
+          })}</p>
       )}
     </div>
   );
