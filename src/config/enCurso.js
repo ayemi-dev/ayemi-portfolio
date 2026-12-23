@@ -10,7 +10,8 @@
  *   estado  staging ....... la demo ya corre en un entorno de pruebas
  *           construccion .. el código avanza; aún no hay entorno público
  *
- * Las cifras de pruebas salen de las bitácoras de cada repo al 23/12/2026.
+ * Las cifras de pruebas salen de las bitácoras de cada repo, revisadas el
+ * 23/12/2026 (publicidadAyemi/docs/reportes/2026-12-23-contexto-portafolio-faltantes.md).
  */
 
 export const EN_CURSO = [
@@ -24,13 +25,13 @@ export const EN_CURSO = [
         titulo: 'Una API pública con contrato, llaves y límites',
         resumen:
           'API REST documentada con OpenAPI, acceso con OAuth y límites de uso: la que abrirías para que otros sistemas se conecten al tuyo.',
-        dato: '146 pruebas · 37 recorridos e2e · 1 455 casos de contrato',
+        dato: '154 pruebas · 37 recorridos e2e',
       },
       en: {
         titulo: 'A public API with a contract, keys and limits',
         resumen:
           'A REST API documented with OpenAPI, OAuth access and rate limits: the one you would open so other systems can connect to yours.',
-        dato: '146 tests · 37 e2e runs · 1,455 contract cases',
+        dato: '154 tests · 37 e2e runs',
       },
     },
   },
@@ -84,13 +85,13 @@ export const EN_CURSO = [
         titulo: 'Facturación electrónica CFDI 4.0',
         resumen:
           'Timbrado, cancelación en dos fases y complementos de pago 2.0 contra un PAC de prueba.',
-        dato: 'Timbrado y cancelación listos',
+        dato: '740 pruebas · 96 % de cobertura',
       },
       en: {
         titulo: 'Mexican e-invoicing (CFDI 4.0)',
         resumen:
           'Stamping, two-step cancellation and 2.0 payment complements against a test PAC.',
-        dato: 'Stamping and cancellation done',
+        dato: '740 tests · 96% coverage',
       },
     },
   },
