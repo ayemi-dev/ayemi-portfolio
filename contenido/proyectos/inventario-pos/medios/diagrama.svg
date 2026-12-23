@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 650" width="1040" height="650" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Arquitectura de Inventario y caja</title>
+  <desc id="descripcion">Un Worker de Cloudflare sirve la PWA, que usa Workbox e IndexedDB y lee códigos por cámara, USB o captura manual. Con internet, una sola pestaña por dispositivo sincroniza la cola por HTTPS con la API del mismo Worker, hecha con Hono. Hyperdrive lleva las consultas a PostgreSQL en Neon, donde se guardan las operaciones y se registran los conflictos de stock. A las cuatro de la mañana, hora del centro de México, el orquestador elimina las sesiones de más de 24 horas.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 8 5 1 9" fill="none" stroke="#0E6478" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="650" rx="24" fill="#F4F7FA"/>
+  <g style="font-family: var(--ay-fuente-corporativa, sans-serif)" fill="#0E1217">
+    <text x="44" y="61" font-size="34" font-weight="700">Inventario y caja</text>
+    <text x="45" y="91" fill="#4A515B" font-size="17">Arquitectura de la demo de Ayemi</text>
+    <g font-size="15" fill="#333941">
+      <rect x="44" y="122" width="952" height="57" rx="12" fill="#E6FAFE" stroke="#8AE7F8"/>
+      <text x="64" y="157" fill="#063542" font-size="18" font-weight="700">Cloudflare Workers</text>
+      <text x="270" y="157">El mismo Worker sirve la interfaz, el manifiesto, el lector WebAssembly y la API.</text>
+    </g>
+    <path d="M259 179v30" fill="none" stroke="#0E6478" stroke-width="2" marker-end="url(#flecha)"/>
+    <rect x="44" y="212" width="430" height="390" rx="18" fill="#FFFFFF" stroke="#BFC6D0"/>
+    <rect x="504" y="212" width="492" height="390" rx="18" fill="#FFFFFF" stroke="#BFC6D0"/>
+    <text x="64" y="247" font-size="21" font-weight="700">Caja en el navegador</text>
+    <text x="524" y="247" font-size="21" font-weight="700">Servidor en Cloudflare Workers</text>
+    <g fill="#F4F7FA">
+      <rect x="64" y="265" width="390" height="80" rx="10"/>
+      <rect x="64" y="357" width="390" height="80" rx="10"/>
+      <rect x="64" y="449" width="390" height="98" rx="10"/>
+      <rect x="524" y="265" width="452" height="64" rx="10" fill="#E6FAFE"/>
+      <rect x="524" y="355" width="452" height="64" rx="10"/>
+      <rect x="524" y="445" width="452" height="102" rx="10"/>
+    </g>
+    <g font-size="16" font-weight="700">
+      <text x="79" y="290">Interfaz instalable · Vite y React</text>
+      <text x="79" y="382">Escáner de códigos de barras</text>
+      <text x="79" y="474">Datos locales · Dexie e IndexedDB</text>
+      <text x="540" y="289" fill="#063542">API · Hono en el Worker</text>
+      <text x="540" y="380">Hyperdrive</text>
+      <text x="540" y="470">Datos de la tienda · PostgreSQL en Neon</text>
+    </g>
+    <g fill="#333941" font-size="14">
+      <text x="79" y="317">Workbox guarda la interfaz y el lector para uso sin red.</text>
+      <text x="79" y="406">Cámara con detector nativo o ZXing-C++ (WASM),</text>
+      <text x="79" y="424">lector USB o captura manual.</text>
+      <text x="79" y="498">Catálogo, existencias, carrito, ventas y turnos.</text>
+      <text x="79" y="520">La cola guarda las operaciones en orden por caja.</text>
+      <text x="540" y="311">Verifica sesión y rol y aplica cada operación una vez.</text>
+      <text x="540" y="402">Mantiene abiertas las conexiones hacia la base de datos.</text>
+      <text x="540" y="494">Guarda el libro de movimientos y registra conflictos.</text>
+      <text x="540" y="515">A las 04:00, hora del centro de México, el orquestador</text>
+      <text x="540" y="535">elimina las sesiones de más de 24 horas.</text>
+      <text x="79" y="579" fill="#0F5261" font-weight="700">Una pestaña sincroniza por dispositivo · Web Locks</text>
+      <text x="540" y="579" fill="#4A515B">En local, API y base de datos en Docker Compose</text>
+    </g>
+    <g fill="none" stroke="#0E6478" stroke-width="2" stroke-linejoin="round" marker-end="url(#flecha)">
+      <path d="M454 498h35V297h32"/>
+      <path d="M750 330v22"/>
+      <path d="M750 420v22"/>
+    </g>
+    <text x="44" y="628" fill="#4A515B" font-size="14">La caja envía la cola por HTTPS con un token Bearer al volver la conexión.</text>
+  </g>
+</svg>

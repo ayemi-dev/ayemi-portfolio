@@ -1,0 +1,75 @@
+<svg class="diagrama-integrador" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Arquitectura del integrador de webhooks de Ayemi</title>
+  <desc id="descripcion">El sistema A envía webhooks firmados a la API. PostgreSQL conserva la bandeja, la cola y las trazas. El trabajador transforma los eventos y entrega a B, inventario, y a C, notificaciones. El panel consulta la API y recibe trazas por SSE.</desc>
+  <style>
+    /* Tokens de apps/web/src/estilos/ayemi-tokens.css. */
+    svg.diagrama-integrador { --ay-grafito-950: #0A0D10; --ay-grafito-850: #14181D; --ay-grafito-600: #333941;
+          --ay-grafito-200: #BFC6D0; --ay-grafito-050: #F4F7FA; --ay-cian-300: #4DD8F2;
+          --ay-verde-300: #7ADFC3; --ay-azul-300: #8E9BF2;
+          font-family: var(--ay-fuente-corporativa, "Plus Jakarta Sans", sans-serif); }
+    .diagrama-integrador .fondo { fill: var(--ay-grafito-950); }
+    .diagrama-integrador .caja { fill: var(--ay-grafito-850); stroke: var(--ay-grafito-600); stroke-width: 1.5; }
+    .diagrama-integrador .titulo, .diagrama-integrador .nombre { fill: var(--ay-grafito-050); font-weight: 700; }
+    .diagrama-integrador .titulo { font-size: 35px; }
+    .diagrama-integrador .nombre { font-size: 22px; }
+    .diagrama-integrador .texto { fill: var(--ay-grafito-200); font-size: 16px; }
+    .diagrama-integrador .etiqueta { font: 500 14px var(--ay-fuente-tecnica, "JetBrains Mono", monospace); }
+    .diagrama-integrador .entrada { fill: var(--ay-cian-300); }
+    .diagrama-integrador .salida { fill: var(--ay-verde-300); }
+    .diagrama-integrador .lectura { fill: var(--ay-azul-300); }
+    .diagrama-integrador .flecha { fill: none; stroke-width: 2; stroke-linejoin: round; }
+    .diagrama-integrador .flecha.entrada { stroke: var(--ay-cian-300); }
+    .diagrama-integrador .flecha.salida { stroke: var(--ay-verde-300); }
+    .diagrama-integrador .flecha.lectura { stroke: var(--ay-azul-300); }
+  </style>
+  <defs>
+    <marker id="entrada" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse">
+      <path class="entrada" d="M0 0 10 5 0 10z"/>
+    </marker>
+    <marker id="salida" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto">
+      <path class="salida" d="M0 0 10 5 0 10z"/>
+    </marker>
+    <marker id="lectura" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto-start-reverse">
+      <path class="lectura" d="M0 0 10 5 0 10z"/>
+    </marker>
+  </defs>
+  <rect class="fondo" width="1120" height="620" rx="24"/>
+  <text class="etiqueta entrada" x="42" y="51">AYEMI / LABORATORIO</text>
+  <text class="titulo" x="42" y="96">Integrador de sistemas con webhooks y colas</text>
+  <text class="texto" x="42" y="128">Tienda Volta Demo · pedidos, inventario y notificaciones simulados</text>
+
+  <rect class="caja" x="42" y="222" width="214" height="106" rx="12"/>
+  <text class="nombre" x="62" y="260">A · Pedidos</text>
+  <text class="texto" x="62" y="290">Creado, pagado, cancelado</text>
+  <rect class="caja" x="408" y="222" width="268" height="106" rx="12"/>
+  <text class="nombre" x="428" y="260">API · Fastify</text>
+  <text class="texto" x="428" y="290">Firma, ventana y deduplicación</text>
+  <rect class="caja" x="830" y="222" width="248" height="106" rx="12"/>
+  <text class="nombre" x="850" y="260">Panel · Next.js</text>
+  <text class="texto" x="850" y="290">Trazas, métricas y reproceso</text>
+  <path class="flecha entrada" d="M256 278H408" marker-end="url(#entrada)"/>
+  <text class="etiqueta entrada" x="332" y="251" text-anchor="middle">Webhook</text>
+  <text class="etiqueta entrada" x="332" y="269" text-anchor="middle">firmado</text>
+  <path class="flecha lectura" d="M676 278H830" marker-start="url(#lectura)" marker-end="url(#lectura)"/>
+  <text class="etiqueta lectura" x="753" y="269" text-anchor="middle">HTTP · SSE</text>
+
+  <rect class="caja" x="408" y="369" width="268" height="82" rx="12"/>
+  <text class="nombre" x="428" y="400">PostgreSQL · pg-boss</text>
+  <text class="texto" x="428" y="428">Bandeja, colas y trazas</text>
+  <path class="flecha entrada" d="M542 328V369" marker-start="url(#entrada)" marker-end="url(#entrada)"/>
+  <rect class="caja" x="408" y="499" width="268" height="86" rx="12"/>
+  <text class="nombre" x="428" y="531">Trabajador</text>
+  <text class="texto" x="428" y="559">Mapea, ordena y reintenta</text>
+  <path class="flecha entrada" d="M542 451V499" marker-start="url(#entrada)" marker-end="url(#entrada)"/>
+
+  <rect class="caja" x="42" y="499" width="214" height="86" rx="12"/>
+  <text class="nombre" x="62" y="531">B · Inventario</text>
+  <text class="texto" x="62" y="559">Movimientos idempotentes</text>
+  <path class="flecha salida" d="M408 542H256" marker-end="url(#salida)"/>
+  <text class="etiqueta salida" x="332" y="533" text-anchor="middle">HTTP</text>
+  <rect class="caja" x="830" y="499" width="248" height="86" rx="12"/>
+  <text class="nombre" x="850" y="531">C · Notificaciones</text>
+  <text class="texto" x="850" y="559">Valida la firma y el formato</text>
+  <path class="flecha salida" d="M676 542H830" marker-end="url(#salida)"/>
+  <text class="etiqueta salida" x="753" y="533" text-anchor="middle">CloudEvent</text>
+</svg>

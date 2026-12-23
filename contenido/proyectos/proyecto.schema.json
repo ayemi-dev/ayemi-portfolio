@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ayemi.org/contenido/proyectos/proyecto.schema.json",
   "title": "Ficha de proyecto de Ayemi",
-  "description": "Contrato de cada proyecto del portafolio (R1). Las rutas locales de medios son relativas a la carpeta de la ficha: contenido/proyectos/<slug>/.",
+  "description": "Contrato de cada proyecto del portafolio (R1). Las rutas locales de medios son relativas a la carpeta de la ficha: contenido/proyectos/<slug>/. Desde el 23/12/2026 (guía del portafolio, opción B) `demo` y `codigo` son opcionales también en el laboratorio: sin ellos la página ofrece la demo guiada y el código bajo solicitud.",
   "type": "object",
   "required": ["slug", "tipo", "estado"],
   "properties": {
@@ -61,7 +61,19 @@
         "url": { "type": "string", "format": "uri" },
         "usuarioPrueba": { "type": "string" },
         "claveDePrueba": { "type": "string" },
-        "seReinicia": { "$ref": "#/$defs/textoNoVacio" }
+        "seReinicia": {
+          "oneOf": [
+            { "$ref": "#/$defs/textoNoVacio" },
+            {
+              "type": "object",
+              "required": ["es", "en"],
+              "properties": {
+                "es": { "$ref": "#/$defs/textoNoVacio" },
+                "en": { "$ref": "#/$defs/textoNoVacio" }
+              }
+            }
+          ]
+        }
       }
     },
     "codigo": { "type": "string", "format": "uri" },
@@ -86,18 +98,6 @@
           "textos": { "type": "object", "required": ["es", "en"] }
         },
         "anyOf": [{ "required": ["video"] }, { "required": ["gif"] }]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "estado": { "const": "publicado" },
-          "tipo": { "const": "laboratorio" }
-        },
-        "required": ["estado", "tipo"]
-      },
-      "then": {
-        "required": ["demo", "codigo"]
       }
     }
   ],

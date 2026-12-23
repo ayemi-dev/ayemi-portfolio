@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../ayemi-portfolio/contenido/proyectos/proyecto.schema.json",
+  "slug": "integrador-webhooks",
+  "tipo": "laboratorio",
+  "estado": "publicado",
+  "fecha": "2026-11-24",
+  "categorias": [
+    "integraciones"
+  ],
+  "stack": [
+    "TypeScript",
+    "Next.js",
+    "Fastify",
+    "PostgreSQL",
+    "pg-boss",
+    "Docker Compose",
+    "Cloudflare"
+  ],
+  "marcasAjenas": [
+    "Standard Webhooks",
+    "CloudEvents"
+  ],
+  "textos": {
+    "es": {
+      "titulo": "Integrador de sistemas con webhooks y colas",
+      "resumen": "Conecta pedidos, inventario y notificaciones de una tienda ficticia. El panel muestra cómo se entrega cada evento y qué ocurre cuando falla el inventario.",
+      "problema": "Cuando los sistemas intercambian pedidos directamente, una caída del inventario puede dejar movimientos sin aplicar o duplicarlos al reintentar.",
+      "solucion": "El integrador verifica y guarda cada webhook antes de responder, transforma el pedido a CloudEvents, entrega al inventario en orden por pedido y reintenta los fallos transitorios. El panel permite recuperar los mensajes que requieren intervención.",
+      "entregamos": [
+        "Bandeja durable y deduplicación de webhooks firmados.",
+        "Mapeos de SKU versionados y movimientos de inventario idempotentes.",
+        "Panel en tiempo real con trazas, circuitos, métricas y reproceso."
+      ]
+    },
+    "en": {
+      "titulo": "Systems integration with webhooks and queues",
+      "resumen": "Connects orders, inventory, and notifications for a fictional store. The dashboard shows how each event is delivered and what happens during an inventory outage.",
+      "problema": "When systems exchange orders directly, an inventory outage can leave movements unapplied or duplicate them on retry.",
+      "solucion": "The integrator verifies and stores each webhook before acknowledging it, transforms the order into a CloudEvent, delivers inventory updates in order per order ID, and retries transient failures. The dashboard lets visitors recover messages that need intervention.",
+      "entregamos": [
+        "A durable inbox and deduplication for signed webhooks.",
+        "Versioned SKU mappings and idempotent inventory updates.",
+        "A live dashboard with traces, circuits, metrics, and message replay."
+      ]
+    }
+  },
+  "imagenes": [
+    {
+      "src": "medios/panel-escritorio.webp",
+      "ancho": 734,
+      "alto": 1600,
+      "alt": {
+        "es": "Panel de escritorio con los tres sistemas, métricas, actividad y detalle de un evento.",
+        "en": "Desktop dashboard with all three systems, metrics, activity, and event details."
+      }
+    },
+    {
+      "src": "medios/panel-movil.webp",
+      "ancho": 124,
+      "alto": 1600,
+      "alt": {
+        "es": "Panel móvil con controles de simulación, actividad de pedidos y cola de mensajes muertos.",
+        "en": "Mobile dashboard with simulation controls, order activity, and the dead-letter queue."
+      }
+    }
+  ],
+  "video": {
+    "mp4": "medios/demo.mp4",
+    "webm": "medios/demo.webm",
+    "poster": "medios/demo-poster.webp",
+    "duracionSeg": 51
+  },
+  "diagrama": "medios/diagrama.svg",
+  "verificadoEl": "2026-12-23"
+}

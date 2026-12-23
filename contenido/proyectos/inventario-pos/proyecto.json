@@ -1,0 +1,181 @@
+{
+  "$schema": "../../../ayemi-portfolio/contenido/proyectos/proyecto.schema.json",
+  "slug": "inventario-pos",
+  "tipo": "laboratorio",
+  "estado": "publicado",
+  "fecha": "2026-11-25",
+  "categorias": [
+    "tiendas"
+  ],
+  "stack": [
+    "TypeScript",
+    "React",
+    "Vite",
+    "Tailwind CSS",
+    "Workbox",
+    "Dexie",
+    "ZXing-C++ (WebAssembly)",
+    "Hono",
+    "Fastify",
+    "Drizzle ORM",
+    "PostgreSQL 17",
+    "Neon",
+    "Cloudflare Turnstile",
+    "Vitest",
+    "Playwright",
+    "Cloudflare Workers",
+    "Docker Compose"
+  ],
+  "textos": {
+    "es": {
+      "titulo": "Una caja de tienda que sigue vendiendo sin internet",
+      "resumen": "Inventario y punto de venta instalable para una tienda de barrio mexicana. Escanea con la cámara del teléfono o un lector USB, cobra y emite tickets, incluso si se cae internet.",
+      "problema": "La caja de una tienda tiene que seguir atendiendo cuando falla la conexión. Si dos cajas venden la última pieza por separado, al recuperar la red hay que conservar ambos cobros y corregir la existencia.",
+      "solucion": "Cada visitante recibe su propia copia de Abarrotes La Milpa, una tienda ficticia de Puebla con 60 productos. La caja guarda el catálogo y las operaciones en el dispositivo y sincroniza cada operación una sola vez al recuperar la conexión. Si dos cajas venden el último café, ambas ventas se conservan y la encargada resuelve el faltante con un recuento. El cobro con tarjeta es simulado y el ticket de la demo no es un comprobante fiscal.",
+      "entregamos": [
+        "Caja instalable con escaneo EAN-13 por cámara o lector USB, captura manual, cobro en efectivo o con tarjeta simulada y ticket imprimible de 80 mm.",
+        "Turnos y cortes X y Z, catálogo con alertas de stock bajo, entradas y recuentos de mercancía, y reportes con descarga CSV.",
+        "Sesiones aisladas con datos ficticios, pruebas automatizadas e instrucciones para correr la demo en local."
+      ]
+    },
+    "en": {
+      "titulo": "A checkout that keeps working when the internet goes down",
+      "resumen": "An installable inventory and point-of-sale app for a Mexican neighborhood store. Scan with a phone camera or USB reader, take payments and print receipts even when the connection drops.",
+      "problema": "A neighborhood store needs to keep serving customers when its connection drops. If two registers each sell the last item, the store needs to keep both sales and correct the stock count when it reconnects.",
+      "solucion": "Each visitor gets a separate copy of Abarrotes La Milpa, a fictional store in Puebla with 60 products. The register saves the catalog and transactions on the device and syncs each transaction once when the connection returns. If two registers sell the last jar of coffee, both sales are kept and the manager resolves the shortage with a stock count. Card payments are simulated and demo receipts are not tax documents.",
+      "entregamos": [
+        "An installable checkout with EAN-13 scanning by camera or USB reader, manual entry, cash and simulated card payments, and printable 80 mm receipts.",
+        "Shifts and X and Z cash reports, a product catalog with low-stock alerts, stock receipts and counts, and CSV exports.",
+        "Isolated sessions with fictional data, automated tests and instructions for running the demo locally."
+      ]
+    }
+  },
+  "imagenes": [
+    {
+      "src": "medios/venta-escritorio.webp",
+      "ancho": 1440,
+      "alto": 900,
+      "alt": {
+        "es": "Venta rápida con arroz y frijol en el carrito, total en pesos y cobro en efectivo.",
+        "en": "Checkout with rice and beans in the cart, the total in pesos and the cash payment form."
+      }
+    },
+    {
+      "src": "medios/escaneo-escritorio.webp",
+      "ancho": 1440,
+      "alto": 900,
+      "alt": {
+        "es": "Escáner de la caja con la cámara abierta sobre una etiqueta de arroz de la semilla y el aviso de lectura.",
+        "en": "Checkout scanner with the camera open on a rice barcode from the sample catalog and the scan confirmation."
+      }
+    },
+    {
+      "src": "medios/sin-conexion-escritorio.webp",
+      "ancho": 1440,
+      "alto": 900,
+      "alt": {
+        "es": "Caja sin conexión con una venta guardada y una operación pendiente de sincronizar.",
+        "en": "Offline register with a saved sale and one operation waiting to sync."
+      }
+    },
+    {
+      "src": "medios/conflicto-escritorio.webp",
+      "ancho": 1440,
+      "alto": 900,
+      "alt": {
+        "es": "Panel de la encargada con el conflicto del café de Caja 2, existencia de −1 y el enlace Contar ahora.",
+        "en": "Manager panel showing Register 2’s coffee stock conflict, a stock level of −1 and the Count now link."
+      }
+    },
+    {
+      "src": "medios/corte-escritorio.webp",
+      "ancho": 1440,
+      "alto": 900,
+      "alt": {
+        "es": "Corte Z con el efectivo esperado, el contado y la diferencia, listo para imprimir.",
+        "en": "Printable end-of-shift Z report with expected cash, counted cash and the difference."
+      }
+    },
+    {
+      "src": "medios/reporte-escritorio.webp",
+      "ancho": 1440,
+      "alto": 900,
+      "alt": {
+        "es": "Reporte de ventas por día de los últimos siete días, con totales, IVA incluido y descarga CSV.",
+        "en": "Daily sales report for the last seven days with totals, included VAT and a CSV download."
+      }
+    },
+    {
+      "src": "medios/venta-movil.webp",
+      "ancho": 739,
+      "alto": 1600,
+      "alt": {
+        "es": "Venta rápida con arroz y frijol en el carrito, total en pesos y cobro en efectivo.",
+        "en": "Checkout with rice and beans in the cart, the total in pesos and the cash payment form."
+      }
+    },
+    {
+      "src": "medios/escaneo-movil.webp",
+      "ancho": 739,
+      "alto": 1600,
+      "alt": {
+        "es": "Escáner de la caja con la cámara abierta sobre una etiqueta de arroz de la semilla y el aviso de lectura.",
+        "en": "Checkout scanner with the camera open on a rice barcode from the sample catalog and the scan confirmation."
+      }
+    },
+    {
+      "src": "medios/sin-conexion-movil.webp",
+      "ancho": 739,
+      "alto": 1600,
+      "alt": {
+        "es": "Caja sin conexión con una venta guardada y una operación pendiente de sincronizar.",
+        "en": "Offline register with a saved sale and one operation waiting to sync."
+      }
+    },
+    {
+      "src": "medios/conflicto-movil.webp",
+      "ancho": 739,
+      "alto": 1600,
+      "alt": {
+        "es": "Panel de la encargada con el conflicto del café de Caja 2, existencia de −1 y el enlace Contar ahora.",
+        "en": "Manager panel showing Register 2’s coffee stock conflict, a stock level of −1 and the Count now link."
+      }
+    },
+    {
+      "src": "medios/corte-movil.webp",
+      "ancho": 739,
+      "alto": 1600,
+      "alt": {
+        "es": "Corte Z con el efectivo esperado, el contado y la diferencia, listo para imprimir.",
+        "en": "Printable end-of-shift Z report with expected cash, counted cash and the difference."
+      }
+    },
+    {
+      "src": "medios/reporte-movil.webp",
+      "ancho": 739,
+      "alto": 1600,
+      "alt": {
+        "es": "Reporte de ventas por día de los últimos siete días, con totales, IVA incluido y descarga CSV.",
+        "en": "Daily sales report for the last seven days with totals, included VAT and a CSV download."
+      }
+    }
+  ],
+  "video": {
+    "mp4": "medios/demo.mp4",
+    "webm": "medios/demo.webm",
+    "poster": "medios/demo-poster.webp",
+    "duracionSeg": 36
+  },
+  "diagrama": "medios/diagrama.svg",
+  "demo": {
+    "url": "https://inventario-pos-staging.arcore-manch.workers.dev/",
+    "usuarioPrueba": "Mara Niebla (caja), Tomás Lucero (caja), Lidia Barrial (encargada)",
+    "claveDePrueba": "1111, 2222 y 9999, respectivamente",
+    "seReinicia": {
+      "es": "todos los días a las 4:00, hora del centro de México",
+      "en": "every day at 4:00 a.m., Mexico City time"
+    }
+  },
+  "marcasAjenas": [],
+  "verificadoEl": "2026-12-23"
+}

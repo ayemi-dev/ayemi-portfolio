@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" role="img" aria-labelledby="diagrama-mk-titulo diagrama-mk-desc">
+  <title id="diagrama-mk-titulo">Cómo está hecho el marketplace multivendedor · How the multi-vendor marketplace is built</title>
+  <desc id="diagrama-mk-desc">El navegador llega a Cloudflare Workers, que sirve la web y la API con un adaptador Hono sobre el mismo núcleo que corre en Fastify en local; la API guarda los datos en PostgreSQL a través de Hyperdrive y cobra en modo prueba con Stripe Connect y Mercado Pago, que le avisan por webhooks firmados. The browser reaches Cloudflare Workers, which serves the web app and the API through a Hono adapter over the same core that runs on Fastify locally; the API stores data in PostgreSQL through Hyperdrive and charges in test mode with Stripe Connect and Mercado Pago, which notify it through signed webhooks.</desc>
+  <style>
+    .mk-caja { fill: var(--ay-superficie, #1A1D21); stroke: var(--ay-borde-fuerte, #333941); stroke-width: 1; }
+    .mk-caja-ajena { fill: var(--ay-superficie, #1A1D21); stroke: var(--ay-borde-fuerte, #333941); stroke-width: 1; stroke-dasharray: 4 4; }
+    .mk-flecha { fill: none; stroke: var(--ay-acento, #0BC5EA); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .mk-nombre { fill: var(--ay-texto, #E2E8F0); font-family: var(--ay-fuente-corporativa, sans-serif); font-size: var(--ay-texto-cuerpo, 16px); font-weight: 600; }
+    .mk-detalle { fill: var(--ay-texto-suave, #949CA8); font-family: var(--ay-fuente-tecnica, monospace); font-size: var(--ay-texto-micro, 12px); }
+  </style>
+
+  <!-- Fila 1: navegador → Workers → web → api -->
+  <rect class="mk-caja" x="4" y="32" width="148" height="96" rx="10" />
+  <text class="mk-nombre" x="78" y="72" text-anchor="middle">Navegador</text>
+  <text class="mk-detalle" x="78" y="98" text-anchor="middle">browser</text>
+
+  <path class="mk-flecha" d="M158 80 H182 M174 72 L182 80 L174 88" />
+
+  <rect class="mk-caja" x="192" y="32" width="148" height="96" rx="10" />
+  <text class="mk-nombre" x="266" y="64" text-anchor="middle">Cloudflare</text>
+  <text class="mk-nombre" x="266" y="84" text-anchor="middle">Workers</text>
+  <text class="mk-detalle" x="266" y="110" text-anchor="middle">web y API</text>
+
+  <path class="mk-flecha" d="M346 80 H370 M362 72 L370 80 L362 88" />
+
+  <rect class="mk-caja" x="380" y="32" width="148" height="96" rx="10" />
+  <text class="mk-nombre" x="454" y="72" text-anchor="middle">web</text>
+  <text class="mk-detalle" x="454" y="98" text-anchor="middle">Next.js · React</text>
+
+  <path class="mk-flecha" d="M534 80 H558 M550 72 L558 80 L550 88" />
+
+  <rect class="mk-caja" x="568" y="32" width="148" height="96" rx="10" />
+  <text class="mk-nombre" x="642" y="72" text-anchor="middle">api</text>
+  <text class="mk-detalle" x="642" y="98" text-anchor="middle">Hono · zod</text>
+
+  <!-- api ↔ PostgreSQL -->
+  <path class="mk-flecha" d="M642 134 V200 M634 192 L642 200 L650 192" />
+
+  <!-- api ↔ proveedores de pago: cobro de prueba y webhooks firmados -->
+  <path class="mk-flecha" d="M600 134 V164 H266 V200 M258 192 L266 200 L274 192 M454 164 V200 M446 192 L454 200 L462 192" />
+  <text class="mk-detalle" x="360" y="156" text-anchor="middle">pagos de prueba · webhooks firmados</text>
+
+  <!-- Fila 2: Stripe, Mercado Pago (marcas ajenas, borde discontinuo) y PostgreSQL -->
+  <rect class="mk-caja-ajena" x="192" y="208" width="148" height="96" rx="10" />
+  <text class="mk-nombre" x="266" y="248" text-anchor="middle">Stripe</text>
+  <text class="mk-detalle" x="266" y="274" text-anchor="middle">Connect · test</text>
+
+  <rect class="mk-caja-ajena" x="380" y="208" width="148" height="96" rx="10" />
+  <text class="mk-nombre" x="454" y="248" text-anchor="middle">Mercado Pago</text>
+  <text class="mk-detalle" x="454" y="274" text-anchor="middle">Split 1:1 · prueba</text>
+
+  <rect class="mk-caja" x="568" y="208" width="148" height="96" rx="10" />
+  <text class="mk-nombre" x="642" y="248" text-anchor="middle">PostgreSQL</text>
+  <text class="mk-detalle" x="642" y="274" text-anchor="middle">Drizzle · Hyperdrive</text>
+</svg>
