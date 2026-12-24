@@ -47,20 +47,33 @@
   "imagenes": [
     {
       "src": "medios/panel-escritorio.webp",
-      "ancho": 734,
-      "alto": 1600,
+      "ancho": 1440,
+      "alto": 900,
       "alt": {
-        "es": "Panel de escritorio con los tres sistemas, métricas, actividad y detalle de un evento.",
-        "en": "Desktop dashboard with all three systems, metrics, activity, and event details."
+        "es": "Panel de escritorio con los sistemas A, B y C (B caído) y las métricas de entrega: 23 eventos, 5 reintentos y 1 muerto.",
+        "en": "Desktop dashboard with systems A, B and C (B down) and delivery metrics: 23 events, 5 retries and 1 dead letter."
+      }
+    },
+    {
+      "src": "medios/actividad-escritorio.webp",
+      "ancho": 1440,
+      "alto": 900,
+      "alt": {
+        "es": "Actividad en vivo con pedidos en reintento y en espera, junto al detalle de un evento con sus entregas, intentos y traza cronológica.",
+        "en": "Live activity with orders retrying and waiting, next to an event detail with its deliveries, attempts and timeline trace."
+      },
+      "pie": {
+        "es": "Cada evento se sigue de punta a punta.",
+        "en": "Every event is traced end to end."
       }
     },
     {
       "src": "medios/panel-movil.webp",
-      "ancho": 124,
-      "alto": 1600,
+      "ancho": 390,
+      "alto": 844,
       "alt": {
-        "es": "Panel móvil con controles de simulación, actividad de pedidos y cola de mensajes muertos.",
-        "en": "Mobile dashboard with simulation controls, order activity, and the dead-letter queue."
+        "es": "Panel en un teléfono con el encabezado, la vigencia del espacio de demo y los controles de los sistemas A y B, con B caído.",
+        "en": "Dashboard on a phone with the header, the demo space expiry and the controls for systems A and B, with B down."
       }
     }
   ],
@@ -68,7 +81,7 @@
     "mp4": "medios/demo.mp4",
     "webm": "medios/demo.webm",
     "poster": "medios/demo-poster.webp",
-    "duracionSeg": 51
+    "duracionSeg": 52
   },
   "diagrama": "medios/diagrama.svg",
   "verificadoEl": "2026-12-23"

@@ -26,26 +26,23 @@
   ],
   "marcasAjenas": [
     "Stripe",
-    "Mercado Pago"
+    "Mercado Pago",
+    "VitalHealth"
   ],
   "textos": {
     "es": {
       "titulo": "Una tienda donde venden varios negocios y el pago se reparte solo",
-      "resumen": "Mercadito Demo es un marketplace con ocho tiendas ficticias: el comprador paga una vez y la plataforma reparte el dinero entre cada vendedor y su comisión. Pagos en modo prueba y datos inventados.",
+      "resumen": "La tienda de Bienestar, con María Angelina, convertida en marketplace: sus 30 productos reales de VitalHealth en una plataforma donde pueden vender varios negocios, el comprador paga una vez y el dinero se reparte solo entre cada vendedor y la comisión. Los pagos están en modo prueba.",
       "problema": "Un marketplace no es una tienda en línea con más productos. Cada pedido puede traer artículos de varios vendedores, y el dinero tiene que llegar a cada uno menos la comisión de la plataforma, sin perder un centavo en el redondeo.\n\nAdemás, cada vendedor necesita ver solo sus productos y sus pedidos, y alguien tiene que poder aprobar tiendas, revisar comisiones y devolver un pago cuando algo sale mal.",
-      "solucion": "Construimos Mercadito Demo, una tienda de papelería, café y artesanía con ocho vendedores y sesenta productos generados.\n\nEl carrito agrupa los productos por vendedor. Con Stripe Connect el comprador paga una sola vez y la plataforma transfiere a cada vendedor su parte menos una comisión del 10 %, calculada en centavos. Con Mercado Pago el comprador paga a cada vendedor por separado (Split de Pagos 1:1) y Mercado Pago descuenta su propia comisión a cada vendedor antes que la de la plataforma.\n\nLos avisos de pago llegan por webhooks con la firma verificada y no se aplican dos veces aunque el proveedor los repita.\n\nCada vendedor tiene un panel con su tienda, sus productos, su inventario y sus pedidos. La administración aprueba o suspende tiendas, ve los pedidos con sus repartos y comisiones, y hace reembolsos de prueba que revierten lo que ya se transfirió.\n\nLos correos de confirmación no salen de la demo: se guardan en un buzón simulado dentro de la tienda. Los formularios de registro y de inicio de sesión llevan Cloudflare Turnstile, y la base vuelve a su semilla cada día.\n\nEn el video, el pago se simula en local con un cliente de prueba que imita a Stripe, porque la demo todavía no tiene sus cuentas de prueba conectadas.",
+      "solucion": "Montamos la plataforma con un cliente real: Bienestar, la tienda de bienestar de María Angelina, con los 30 productos de su catálogo VitalHealth 2026, sus fotos, sus precios y su identidad verde. Hoy es la primera tienda; la plataforma está lista para sumar más vendedores.\n\nEl carrito agrupa los productos por vendedor. Con Stripe Connect el comprador paga una sola vez y la plataforma transfiere a cada vendedor su parte menos una comisión del 10 %, calculada en centavos. Con Mercado Pago el comprador paga a cada vendedor por separado (Split de Pagos 1:1) y Mercado Pago descuenta su propia comisión antes que la de la plataforma.\n\nLos avisos de pago llegan por webhooks con la firma verificada y no se aplican dos veces aunque el proveedor los repita.\n\nCada vendedor tiene un panel con su tienda, sus productos, su inventario y sus pedidos. La administración aprueba o suspende tiendas, ve los pedidos con sus repartos y comisiones, y hace reembolsos de prueba que revierten lo que ya se transfirió.\n\nLos correos de confirmación no salen de la demo: se guardan en un buzón simulado. Los formularios de acceso llevan Cloudflare Turnstile.\n\nEn el video el pago se hace en local con un cliente de prueba que imita a Stripe; ningún cobro es real.",
       "entregamos": [
         "Pruebas automáticas del reparto de comisiones, de los webhooks repetidos y de los permisos de cada rol.",
         "Instrucciones para correr la tienda en tu computadora con Docker y datos de ejemplo."
       ],
       "cifras": [
         {
-          "que": "Tiendas de ejemplo",
-          "valor": "8"
-        },
-        {
-          "que": "Productos de ejemplo",
-          "valor": "60"
+          "que": "Productos reales del catálogo",
+          "valor": "30"
         },
         {
           "que": "Comisión de la plataforma",
@@ -54,26 +51,26 @@
         {
           "que": "Proveedores de pago en modo prueba",
           "valor": "2"
+        },
+        {
+          "que": "Pruebas automáticas",
+          "valor": "293"
         }
       ]
     },
     "en": {
       "titulo": "A store where several businesses sell and the payment splits itself",
-      "resumen": "Mercadito Demo is a marketplace with eight fictional stores: the buyer pays once and the platform splits the money between each seller and its own fee. Test-mode payments and made-up data.",
+      "resumen": "Bienestar, María Angelina's store, turned into a marketplace: her 30 real VitalHealth products on a platform where several businesses can sell, the buyer pays once and the money splits itself between each seller and the fee. Payments run in test mode.",
       "problema": "A marketplace is not an online store with more products. One order can hold items from several sellers, and the money has to reach each of them minus the platform's fee, without losing a cent to rounding.\n\nEach seller also needs to see only their own products and orders, and someone has to approve stores, review fees and refund a payment when something goes wrong.",
-      "solucion": "We built Mercadito Demo, a stationery, coffee and crafts store with eight sellers and sixty generated products.\n\nThe cart groups products by seller. With Stripe Connect the buyer pays once and the platform transfers each seller their share minus a 10 % fee, calculated in cents. With Mercado Pago the buyer pays each seller separately (Split de Pagos 1:1) and Mercado Pago takes its own fee from each seller before the platform's.\n\nPayment notifications arrive through webhooks with a verified signature and are never applied twice, even if the provider sends them again.\n\nEach seller has a dashboard with their store, products, stock and orders. The admin approves or suspends stores, sees orders with their splits and fees, and issues test refunds that reverse what was already transferred.\n\nConfirmation emails never leave the demo: they are kept in a simulated inbox inside the store. The sign-up and sign-in forms use Cloudflare Turnstile, and the database goes back to its seed every day.\n\nIn the video, the payment is simulated locally with a test client that mimics Stripe, because the demo does not have its test accounts connected yet.",
+      "solucion": "We built the platform with a real client: Bienestar, María Angelina's wellness store, with the 30 products of her VitalHealth 2026 catalog, her photos, her prices and her green identity. Today it is the first store; the platform is ready to add more sellers.\n\nThe cart groups products by seller. With Stripe Connect the buyer pays once and the platform transfers each seller their share minus a 10 % fee, calculated in cents. With Mercado Pago the buyer pays each seller separately (Split de Pagos 1:1) and Mercado Pago takes its own fee before the platform's.\n\nPayment notifications arrive through webhooks with a verified signature and are never applied twice, even if the provider sends them again.\n\nEach seller has a dashboard with their store, products, stock and orders. The admin approves or suspends stores, sees orders with their splits and fees, and issues test refunds that reverse what was already transferred.\n\nConfirmation emails never leave the demo: they are kept in a simulated inbox. The sign-in forms use Cloudflare Turnstile.\n\nIn the video the payment runs locally with a test client that mimics Stripe; no charge is real.",
       "entregamos": [
         "Automated tests for the fee split, repeated webhooks and the permissions of each role.",
         "Instructions to run the store on your computer with Docker and sample data."
       ],
       "cifras": [
         {
-          "que": "Sample stores",
-          "valor": "8"
-        },
-        {
-          "que": "Sample products",
-          "valor": "60"
+          "que": "Real catalog products",
+          "valor": "30"
         },
         {
           "que": "Platform fee",
@@ -82,6 +79,10 @@
         {
           "que": "Payment providers in test mode",
           "valor": "2"
+        },
+        {
+          "que": "Automated tests",
+          "valor": "293"
         }
       ]
     }
@@ -92,12 +93,12 @@
       "ancho": 1440,
       "alto": 900,
       "alt": {
-        "es": "Catálogo de Mercadito Demo en escritorio: buscador, filtros por categoría y por vendedor y tarjetas de productos de papelería, bajo el aviso «Proyecto demostrativo de Ayemi. Los pagos son de prueba: no se cobra nada.»",
-        "en": "Mercadito Demo catalog on desktop: search box, category and seller filters and stationery product cards, under the notice «Proyecto demostrativo de Ayemi. Los pagos son de prueba: no se cobra nada.»"
+        "es": "Catálogo de Bienestar en escritorio: buscador por nombre o ingrediente, filtro de categoría y tarjetas de V-Organex, Té Detox, V-Glucalose S-Balance y V-Itaren con su precio en pesos.",
+        "en": "Bienestar catalog on desktop: search by name or ingredient, category filter and cards for V-Organex, Té Detox, V-Glucalose S-Balance and V-Itaren with their price in pesos."
       },
       "pie": {
-        "es": "El catálogo junta los productos de todas las tiendas.",
-        "en": "The catalog brings together the products of every store."
+        "es": "El catálogo con los 30 productos reales de la tienda.",
+        "en": "The catalog with the store's 30 real products."
       }
     },
     {
@@ -105,8 +106,8 @@
       "ancho": 1440,
       "alto": 900,
       "alt": {
-        "es": "Carrito con productos de tres tiendas, cada tienda en su propio bloque con su subtotal.",
-        "en": "Cart with products from three stores, each store in its own block with its subtotal."
+        "es": "Carrito con Neurokafe, Té Detox y V-Organex en el bloque de Bienestar con María Angelina, su subtotal y el botón «Pagar con Stripe (prueba)».",
+        "en": "Cart with Neurokafe, Té Detox and V-Organex in the Bienestar con María Angelina block, its subtotal and the «Pagar con Stripe (prueba)» button."
       },
       "pie": {
         "es": "Un carrito, agrupado por vendedor.",
@@ -118,8 +119,8 @@
       "ancho": 1440,
       "alto": 900,
       "alt": {
-        "es": "Panel del vendedor: lista de sus productos con los botones Editar y Borrar, y «Tus pedidos» con un pedido pagado con Stripe del que recibe $306.90 tras una comisión de $34.10.",
-        "en": "Seller dashboard: their products with Edit and Delete buttons, and «Tus pedidos» with an order paid through Stripe from which they receive $306.90 after a $34.10 fee."
+        "es": "Panel del vendedor en fondo oscuro: productos de Bienestar con Editar y Borrar, y «Tus pedidos» con un pedido pagado con Stripe del que recibe $945 tras una comisión de $105.",
+        "en": "Seller dashboard on a dark background: Bienestar products with Edit and Delete, and «Tus pedidos» with an order paid through Stripe from which they receive $945 after a $105 fee."
       },
       "pie": {
         "es": "Cada vendedor ve solo su parte del pedido.",
@@ -131,8 +132,8 @@
       "ancho": 1440,
       "alto": 900,
       "alt": {
-        "es": "Panel de administración: tiendas con el botón Suspender y «Pedidos y repartos» con un pedido de $563.00 repartido entre dos tiendas, $56.30 de comisión y el botón «Reembolsar (prueba)».",
-        "en": "Admin dashboard: stores with a Suspend button and «Pedidos y repartos» with a $563.00 order split between two stores, $56.30 in fees and the «Reembolsar (prueba)» button."
+        "es": "Panel de administración: «Pedidos y repartos» con 1 pedido y $105 de comisiones de prueba, el reparto a Bienestar con María Angelina y el botón «Reembolsar (prueba)».",
+        "en": "Admin dashboard: «Pedidos y repartos» with 1 order and $105 in test fees, the split to Bienestar con María Angelina and the «Reembolsar (prueba)» button."
       },
       "pie": {
         "es": "La administración ve repartos y comisiones, y reembolsa en modo prueba.",
@@ -144,8 +145,8 @@
       "ancho": 1440,
       "alto": 900,
       "alt": {
-        "es": "Buzón simulado con el aviso «estos correos no salen de la demo» y el correo «Confirmamos el pago de tu pedido» abierto.",
-        "en": "Simulated inbox with the notice «estos correos no salen de la demo» and the «Confirmamos el pago de tu pedido» email open."
+        "es": "Buzón simulado con el aviso «estos correos no salen de la demo» y abierto el correo «Confirmamos el pago de tu pedido», por $1,050.00 MXN con Stripe en modo prueba.",
+        "en": "Simulated inbox with the notice «estos correos no salen de la demo» and the «Confirmamos el pago de tu pedido» email open, for $1,050.00 MXN through Stripe in test mode."
       },
       "pie": {
         "es": "Los correos se quedan en un buzón dentro de la demo.",
@@ -157,8 +158,8 @@
       "ancho": 739,
       "alto": 1600,
       "alt": {
-        "es": "Catálogo de Mercadito Demo en un teléfono, con el buscador y los filtros apilados.",
-        "en": "Mercadito Demo catalog on a phone, with the search box and filters stacked."
+        "es": "Catálogo de Bienestar en un teléfono, con el buscador y las tarjetas de producto.",
+        "en": "Bienestar catalog on a phone, with the search box and product cards."
       },
       "pie": {
         "es": "El catálogo en el teléfono.",
@@ -170,8 +171,8 @@
       "ancho": 739,
       "alto": 1600,
       "alt": {
-        "es": "Carrito en un teléfono: el bloque de la primera tienda con su producto, la cantidad y el subtotal.",
-        "en": "Cart on a phone: the first store's block with its product, quantity and subtotal."
+        "es": "Carrito en un teléfono con los productos de Bienestar, la cantidad y el subtotal.",
+        "en": "Cart on a phone with Bienestar products, quantity and subtotal."
       },
       "pie": {
         "es": "El carrito por vendedor en el teléfono.",
@@ -196,8 +197,8 @@
       "ancho": 739,
       "alto": 1600,
       "alt": {
-        "es": "Panel de administración en un teléfono: un pedido con lo que recibe cada tienda, su comisión y el botón «Reembolsar (prueba)».",
-        "en": "Admin dashboard on a phone: an order with what each store receives, its fee and the «Reembolsar (prueba)» button."
+        "es": "Panel de administración en un teléfono: un pedido con lo que recibe la tienda, su comisión y el botón «Reembolsar (prueba)».",
+        "en": "Admin dashboard on a phone: an order with what the store receives, its fee and the «Reembolsar (prueba)» button."
       },
       "pie": {
         "es": "Los repartos de un pedido en el teléfono.",
@@ -222,7 +223,7 @@
     "mp4": "medios/marketplace.mp4",
     "webm": "medios/marketplace.webm",
     "poster": "medios/marketplace-poster.webp",
-    "duracionSeg": 43
+    "duracionSeg": 40
   },
   "diagrama": "medios/diagrama.svg",
   "verificadoEl": "2026-12-23"
